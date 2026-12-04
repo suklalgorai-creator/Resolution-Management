@@ -3,8 +3,11 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../core/database/database_provider.dart';
 import '../../../../core/utils/clock.dart';
-import '../../../../core/utils/local_date.dart';
 import '../../../../core/utils/timezone_service.dart';
+import '../../../daily_accountability/data/adapters/drift_daily_schedule_sync_adapter.dart';
+import '../../../daily_accountability/domain/services/task_generation_coordinator.dart';
+import '../../../daily_accountability/presentation/providers/daily_accountability_providers.dart';
+import '../../../habits/presentation/providers/habit_providers.dart';
 import '../../data/datasources/resolution_local_datasource.dart';
 import '../../data/repositories/drift_resolution_repository.dart';
 import '../../domain/calculators/activity_consistency_calculator.dart';
@@ -29,30 +32,6 @@ import '../../domain/usecases/record_target_progress.dart';
 import '../../domain/usecases/resume_resolution.dart';
 import '../../domain/usecases/toggle_milestone.dart';
 import '../../domain/usecases/unarchive_resolution.dart';
-
-/// Default no-op adapter until the Daily Accountability module is wired.
-final class _NoopDailyScheduleSyncPort implements DailyScheduleSyncPort {
-  const _NoopDailyScheduleSyncPort();
-
-  @override
-  Future<void> syncTasksForResolution({
-    required Resolution resolution,
-    required ResolutionSchedule schedule,
-    required LocalDate fromDate,
-    required LocalDate toDateInclusive,
-  }) async {}
-
-  @override
-  Future<void> cancelFutureTasks({
-    required String resolutionId,
-    required LocalDate fromDate,
-  }) async {}
-
-  @override
-  Future<List<ActivityLogSummary>> getActivityHistory(
-    String resolutionId,
-  ) async => const [];
-}
 
 /// Default no-op adapter until the Notification Engine module is wired.
 final class _NoopResolutionReminderPort implements ResolutionReminderPort {
@@ -86,19 +65,81 @@ final appClockProvider = Provider<AppClock>(
   (ref) => ref.watch(systemAppClockProvider),
 );
 
+/// Coordinates deduplicated startup initialization and explicit/resume refresh
+/// of the device's IANA timezone without polling timers.
+final class AppTimezoneCoordinator {
+  AppTimezoneCoordinator({
+    required AppTimezoneService service,
+    required SystemAppClock clock,
+  }) : _service = service,
+       _clock = clock;
+
+  final AppTimezoneService _service;
+  final SystemAppClock _clock;
+  Future<String>? _inFlightRefresh;
+
+  Future<String> initializeIfNeeded() {
+    if (_clock.hasResolvedTimezone) {
+      return Future<String>.value(_clock.currentTimezoneName());
+    }
+    return refresh();
+  }
+
+  Future<String> refresh() {
+    final pending = _inFlightRefresh;
+    if (pending != null) {
+      return pending;
+    }
+    final future = _performRefresh();
+    _inFlightRefresh = future;
+    return future;
+  }
+
+  Future<String> _performRefresh() async {
+    try {
+      final result = await _service.resolveLocalIanaTimezone();
+      _clock.applyResolution(result);
+      return _clock.currentTimezoneName();
+    } finally {
+      _inFlightRefresh = null;
+    }
+  }
+}
+
+final appTimezoneCoordinatorProvider = Provider<AppTimezoneCoordinator>(
+  (ref) => AppTimezoneCoordinator(
+    service: ref.watch(appTimezoneServiceProvider),
+    clock: ref.watch(systemAppClockProvider),
+  ),
+);
+
 /// Resolves the device's IANA timezone once on startup without blocking UI.
-final appTimezoneInitProvider = FutureProvider<String>((ref) async {
-  final service = ref.watch(appTimezoneServiceProvider);
-  final clock = ref.watch(systemAppClockProvider);
-  final iana = await service.getLocalIanaTimezone();
-  clock.updateIanaTimezone(iana);
-  return iana;
-});
+final appTimezoneInitProvider = FutureProvider<String>(
+  (ref) => ref.watch(appTimezoneCoordinatorProvider).initializeIfNeeded(),
+);
 
 final uuidGeneratorProvider = Provider<Uuid>((ref) => const Uuid());
 
+final taskGenerationCoordinatorProvider = Provider<TaskGenerationCoordinator>(
+  (ref) => TaskGenerationCoordinator(
+    resolutionRepository: ref.watch(resolutionRepositoryProvider),
+    habitRepository: ref.watch(habitRepositoryProvider),
+    dailyRepository: ref.watch(dailyAccountabilityRepositoryProvider),
+    clock: ref.watch(appClockProvider),
+    idGenerator: ref.watch(uuidGeneratorProvider).v7,
+    windowPolicy: ref.watch(generationWindowPolicyProvider),
+    resolutionTaskGenerator: ref.watch(resolutionTaskGeneratorProvider),
+    habitTaskGenerator: ref.watch(habitTaskGeneratorProvider),
+    weeklyProgressGenerator: ref.watch(flexibleWeeklyProgressGeneratorProvider),
+  ),
+);
+
 final dailyScheduleSyncPortProvider = Provider<DailyScheduleSyncPort>(
-  (ref) => const _NoopDailyScheduleSyncPort(),
+  (ref) => DriftDailyScheduleSyncAdapter(
+    coordinator: ref.watch(taskGenerationCoordinatorProvider),
+    dailyRepository: ref.watch(dailyAccountabilityRepositoryProvider),
+    clock: ref.watch(appClockProvider),
+  ),
 );
 
 final resolutionReminderPortProvider = Provider<ResolutionReminderPort>(

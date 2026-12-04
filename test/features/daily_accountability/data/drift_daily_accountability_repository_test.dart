@@ -339,5 +339,273 @@ void main() {
       );
       expect(page2.map((l) => l.id), ['log-t1']);
     });
+
+    test(
+      'Phase 5.1.1 idempotently upserts by sourceKey preserving ID, slots, and historical logs',
+      () async {
+        const d1 = LocalDate(2026, 6, 15);
+        final original = _buildTask(
+          id: 'orig-task-1',
+          localDate: d1,
+          titleSnapshot: 'Initial Snapshot',
+          createdAt: 1000,
+          updatedAt: 1000,
+        );
+
+        final firstOutcome = await repository.upsertTaskBySourceKey(original);
+        expect(firstOutcome.inserted, isTrue);
+        expect(firstOutcome.task.id, 'orig-task-1');
+
+        // Repeated logical task with a different candidate UUID preserves original ID.
+        final secondOutcome = await repository.upsertTaskBySourceKey(
+          _buildTask(
+            id: 'new-generated-uuid',
+            localDate: d1,
+            titleSnapshot: 'Updated Snapshot',
+            createdAt: 5000,
+            updatedAt: 5000,
+          ),
+        );
+        expect(secondOutcome.inserted, isFalse);
+        expect(secondOutcome.updated, isTrue);
+        expect(secondOutcome.task.id, 'orig-task-1');
+        expect(secondOutcome.task.createdAtUtcMillis, 1000);
+        expect(secondOutcome.task.titleSnapshot, 'Updated Snapshot');
+
+        // Different slotIndex & different sourceType on same date create distinct rows.
+        final slot1Outcome = await repository.upsertTaskBySourceKey(
+          _buildTask(id: 'slot-1', localDate: d1, slotIndex: 1),
+        );
+        final habitOutcome = await repository.upsertTaskBySourceKey(
+          _buildTask(
+            id: 'habit-same-id',
+            sourceType: ActivitySourceType.habit,
+            sourceId: 'res-1',
+            localDate: d1,
+          ),
+        );
+        expect(slot1Outcome.inserted, isTrue);
+        expect(habitOutcome.inserted, isTrue);
+        expect(await repository.getTasksForDate(d1), hasLength(3));
+
+        // Batch containing duplicate logical identities & a completed task.
+        await repository.recordActivityAndTransitionTask(
+          updatedTask: secondOutcome.task.copyWith(
+            status: DailyTaskStatus.completed,
+            updatedAtUtcMillis: 6000,
+            completedAtUtcMillis: 6000,
+          ),
+          newLog: _buildLog(
+            id: 'log-completed',
+            dailyTaskId: 'orig-task-1',
+            loggedLocalDate: d1,
+            eventType: ActivityLogEventType.completed,
+            occurredAt: 6000,
+          ),
+        );
+
+        final batchResult = await repository.ensureTasksIdempotently([
+          // Existing completed task with a new candidate ID must stay completed & untouched.
+          _buildTask(
+            id: 'batch-dup-id',
+            localDate: d1,
+            titleSnapshot: 'Should Not Clobber',
+          ),
+          // New logical slot appearing twice in same batch -> deduplicated deterministically.
+          _buildTask(
+            id: 'batch-new-1',
+            localDate: const LocalDate(2026, 6, 16),
+            titleSnapshot: 'First In Batch Wins',
+          ),
+          _buildTask(
+            id: 'batch-new-1-dup',
+            localDate: const LocalDate(2026, 6, 16),
+            titleSnapshot: 'Duplicate Candidate',
+          ),
+        ]);
+
+        expect(batchResult.insertedCount, 1);
+        expect(batchResult.preservedCount, 1);
+        expect(batchResult.updatedCount, 0);
+
+        final preservedTask = await repository.getTaskById('orig-task-1');
+        expect(preservedTask?.status, DailyTaskStatus.completed);
+        expect(preservedTask?.titleSnapshot, 'Updated Snapshot');
+        expect(
+          await repository.getActivityLogsForTask('orig-task-1'),
+          hasLength(1),
+        );
+
+        // Batch rollback on DB failure leaves none of the partial inserts committed.
+        await expectLater(
+          repository.ensureTasksIdempotently([
+            _buildTask(
+              id: 'batch-rollback-ok',
+              localDate: const LocalDate(2026, 6, 18),
+            ),
+            const DailyTask(
+              id: 'batch-rollback-bad-qty',
+              sourceType: ActivitySourceType.resolution,
+              sourceId: 'res-1',
+              localDate: LocalDate(2026, 6, 19),
+              titleSnapshot: 'Invalid Quantity',
+              plannedQuantity: -5, // violates CHECK (planned_quantity > 0)
+              status: DailyTaskStatus.notStarted,
+              timezone: 'Asia/Kolkata',
+              createdAtUtcMillis: 1000,
+              updatedAtUtcMillis: 1000,
+            ),
+          ]),
+          throwsA(isA<SqliteException>()),
+        );
+        expect(await repository.getTaskById('batch-rollback-ok'), isNull);
+      },
+    );
+
+    test(
+      'Phase 5.1.1 cancels future unfinished tasks, preserves completed & logs, and queries overdue bounds',
+      () async {
+        const dPast = LocalDate(2026, 6, 10);
+        const dPastDone = LocalDate(2026, 6, 11);
+        const dToday = LocalDate(2026, 6, 15);
+        const dFutureDone = LocalDate(2026, 6, 16);
+        const dFutureOpen = LocalDate(2026, 6, 17);
+        const dFutureReverted = LocalDate(2026, 6, 18);
+
+        await repository.ensureTasksIdempotently([
+          _buildTask(id: 'past-open', localDate: dPast, createdAt: 100),
+          _buildTask(
+            id: 'past-done',
+            localDate: dPastDone,
+            status: DailyTaskStatus.completed,
+            completedAt: 200,
+          ),
+          _buildTask(
+            id: 'today-in-prog',
+            localDate: dToday,
+            status: DailyTaskStatus.inProgress,
+          ),
+          _buildTask(
+            id: 'future-done',
+            localDate: dFutureDone,
+            status: DailyTaskStatus.completed,
+            completedAt: 300,
+          ),
+          _buildTask(id: 'future-open', localDate: dFutureOpen),
+          _buildTask(id: 'future-reverted', localDate: dFutureReverted),
+        ]);
+
+        // Add ActivityLog history on future-reverted task before cancelling it.
+        await repository.recordActivityAndTransitionTask(
+          updatedTask: _buildTask(
+            id: 'future-reverted',
+            localDate: dFutureReverted,
+            status: DailyTaskStatus.completed,
+            completedAt: 400,
+          ),
+          newLog: _buildLog(
+            id: 'log-fr-1',
+            dailyTaskId: 'future-reverted',
+            loggedLocalDate: dFutureReverted,
+            eventType: ActivityLogEventType.completed,
+            occurredAt: 400,
+          ),
+        );
+        await repository.recordActivityAndTransitionTask(
+          updatedTask: _buildTask(
+            id: 'future-reverted',
+            localDate: dFutureReverted,
+            status: DailyTaskStatus.notStarted,
+          ),
+          newLog: _buildLog(
+            id: 'log-fr-2',
+            dailyTaskId: 'future-reverted',
+            loggedLocalDate: dFutureReverted,
+            eventType: ActivityLogEventType.reverted,
+            supersedesLogId: 'log-fr-1',
+            occurredAt: 500,
+          ),
+        );
+
+        // Overdue query strictly before dToday returns only past-open without mutating it.
+        final overdue = await repository.getOverdueUnfinishedTasks(
+          beforeDate: dToday,
+        );
+        expect(overdue.map((t) => t.id), ['past-open']);
+        expect(
+          (await repository.getTaskById('past-open'))?.status,
+          DailyTaskStatus.notStarted,
+        );
+
+        // Cancel unfinished tasks >= dToday for res-1.
+        final cancelledCount = await repository.cancelUnfinishedFutureTasks(
+          sourceType: ActivitySourceType.resolution,
+          sourceId: 'res-1',
+          fromDate: dToday,
+          nowUtcMillis: 9000,
+        );
+        expect(
+          cancelledCount,
+          3,
+        ); // today-in-prog, future-open, future-reverted
+        expect(
+          await repository.cancelUnfinishedFutureTasks(
+            sourceType: ActivitySourceType.resolution,
+            sourceId: 'res-1',
+            fromDate: dToday,
+            nowUtcMillis: 9001,
+          ),
+          0,
+        );
+
+        // Completed historical & completed future tasks preserved; past-open preserved.
+        expect(await repository.getTaskById('past-open'), isNotNull);
+        expect(await repository.getTaskById('past-done'), isNotNull);
+        expect(await repository.getTaskById('future-done'), isNotNull);
+        // Cancelled tasks disappear from active queries while preserving ActivityLogs.
+        expect(await repository.getTaskById('future-open'), isNull);
+        expect(await repository.getTaskById('future-reverted'), isNull);
+        expect(
+          await repository.getActivityLogsForTask('future-reverted'),
+          hasLength(2),
+        );
+
+        // Rejects self-reference or nonexistent supersedesLogId.
+        await expectLater(
+          repository.recordActivityAndTransitionTask(
+            updatedTask: _buildTask(
+              id: 'past-open',
+              localDate: dPast,
+              status: DailyTaskStatus.completed,
+            ),
+            newLog: _buildLog(
+              id: 'self-log',
+              dailyTaskId: 'past-open',
+              loggedLocalDate: dPast,
+              eventType: ActivityLogEventType.completed,
+              supersedesLogId: 'self-log',
+            ),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+        await expectLater(
+          repository.recordActivityAndTransitionTask(
+            updatedTask: _buildTask(
+              id: 'past-open',
+              localDate: dPast,
+              status: DailyTaskStatus.completed,
+            ),
+            newLog: _buildLog(
+              id: 'orphan-log',
+              dailyTaskId: 'past-open',
+              loggedLocalDate: dPast,
+              eventType: ActivityLogEventType.completed,
+              supersedesLogId: 'missing-parent-log',
+            ),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+      },
+    );
   });
 }

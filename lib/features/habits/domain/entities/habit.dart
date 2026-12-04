@@ -1,5 +1,5 @@
 import '../../../../core/utils/local_date.dart';
-import '../../../resolutions/domain/entities/resolution_schedule.dart';
+import '../../../../core/utils/weekday_mask.dart';
 
 enum HabitStatus {
   active('active'),
@@ -74,6 +74,7 @@ final class Habit {
     required this.createdAtUtcMillis,
     required this.updatedAtUtcMillis,
     this.archivedAtUtcMillis,
+    this.archivedLocalDate,
   });
 
   final String id;
@@ -99,14 +100,16 @@ final class Habit {
   final int createdAtUtcMillis;
   final int updatedAtUtcMillis;
   final int? archivedAtUtcMillis;
+  final LocalDate? archivedLocalDate;
 
   bool matchesRecurrenceOn(LocalDate date) {
     if (date < startDate) return false;
     return switch (recurrenceType) {
       HabitRecurrenceType.daily => true,
-      HabitRecurrenceType.selectedWeekdays =>
-        (selectedDaysMask & ResolutionSchedule.maskForWeekday(date.weekday)) !=
-            0,
+      HabitRecurrenceType.selectedWeekdays => WeekdayMask.matchesDate(
+        selectedDaysMask,
+        date,
+      ),
       HabitRecurrenceType.customInterval => _matchesInterval(date),
     };
   }
@@ -140,6 +143,7 @@ final class Habit {
     String? timezone,
     int? updatedAtUtcMillis,
     Object? archivedAtUtcMillis = _habitSentinel,
+    Object? archivedLocalDate = _habitSentinel,
   }) {
     return Habit(
       id: id,
@@ -187,6 +191,9 @@ final class Habit {
       archivedAtUtcMillis: identical(archivedAtUtcMillis, _habitSentinel)
           ? this.archivedAtUtcMillis
           : archivedAtUtcMillis as int?,
+      archivedLocalDate: identical(archivedLocalDate, _habitSentinel)
+          ? this.archivedLocalDate
+          : archivedLocalDate as LocalDate?,
     );
   }
 }

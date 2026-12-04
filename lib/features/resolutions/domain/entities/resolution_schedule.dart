@@ -1,4 +1,5 @@
 import '../../../../core/utils/local_date.dart';
+import '../../../../core/utils/weekday_mask.dart';
 
 enum RecurrenceType {
   daily('daily'),
@@ -55,16 +56,17 @@ final class ResolutionSchedule {
   final LocalDate? effectiveTo;
   final int createdAtUtcMillis;
 
-  static const int mondayMask = 1 << 0;
-  static const int tuesdayMask = 1 << 1;
-  static const int wednesdayMask = 1 << 2;
-  static const int thursdayMask = 1 << 3;
-  static const int fridayMask = 1 << 4;
-  static const int saturdayMask = 1 << 5;
-  static const int sundayMask = 1 << 6;
-  static const int allDaysMask = 127;
+  static const int mondayMask = WeekdayMask.monday;
+  static const int tuesdayMask = WeekdayMask.tuesday;
+  static const int wednesdayMask = WeekdayMask.wednesday;
+  static const int thursdayMask = WeekdayMask.thursday;
+  static const int fridayMask = WeekdayMask.friday;
+  static const int saturdayMask = WeekdayMask.saturday;
+  static const int sundayMask = WeekdayMask.sunday;
+  static const int allDaysMask = WeekdayMask.allDays;
 
-  static int maskForWeekday(int isoWeekday) => 1 << (isoWeekday - 1);
+  static int maskForWeekday(int isoWeekday) =>
+      WeekdayMask.maskForWeekday(isoWeekday);
 
   bool isEffectiveOn(LocalDate date) {
     if (date < effectiveFrom) return false;

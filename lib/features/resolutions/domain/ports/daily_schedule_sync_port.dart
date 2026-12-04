@@ -41,6 +41,11 @@ abstract interface class DailyScheduleSyncPort {
     required LocalDate fromDate,
   });
 
-  /// Read-only activity log history for Detail Screen and Consistency math.
-  Future<List<ActivityLogSummary>> getActivityHistory(String resolutionId);
+  /// Bounded read-only activity log history for Detail Screen and Consistency math.
+  Future<List<ActivityLogSummary>> getActivityHistory(
+    String resolutionId, {
+    LocalDate? fromDate,
+    LocalDate? toDateInclusive,
+    int limit = 500,
+  });
 }

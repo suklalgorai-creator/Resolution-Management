@@ -11,10 +11,19 @@ void main() {
       expect(date.toIsoString(), '2026-02-28');
     });
 
-    test('rejects invalid calendar dates like Feb 29 on non-leap year', () {
+    test('rejects invalid calendar dates and non-YYYY-MM-DD strings', () {
       expect(() => LocalDate.parse('2026-02-29'), throwsFormatException);
+      expect(() => LocalDate.parse('2100-02-29'), throwsFormatException);
+      expect(() => LocalDate.parse('2026-02-30'), throwsFormatException);
+      expect(() => LocalDate.parse('2026-04-31'), throwsFormatException);
       expect(() => LocalDate.parse('2026-13-01'), throwsFormatException);
+      expect(() => LocalDate.parse('2026-00-10'), throwsFormatException);
       expect(() => LocalDate.parse('2026/01/01'), throwsFormatException);
+      expect(() => LocalDate.parse('2026-6-1'), throwsFormatException);
+      expect(() => LocalDate.parse('+2026-06-01'), throwsFormatException);
+      expect(() => LocalDate.parse(' 2026-06-01'), throwsFormatException);
+      expect(() => LocalDate.parse('abcd-ef-gh'), throwsFormatException);
+      expect(LocalDate.parse('2024-02-29'), const LocalDate(2024, 2, 29));
     });
 
     test(

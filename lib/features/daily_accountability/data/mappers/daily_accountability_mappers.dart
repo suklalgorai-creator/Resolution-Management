@@ -27,6 +27,7 @@ extension DailyTaskRowMapper on DailyTaskRow {
     createdAtUtcMillis: createdAt,
     updatedAtUtcMillis: updatedAt,
     completedAtUtcMillis: completedAt,
+    deletedAtUtcMillis: deletedAt,
   );
 }
 
@@ -49,6 +50,7 @@ extension DailyTaskDomainMapper on DailyTask {
     createdAt: Value(createdAtUtcMillis),
     updatedAt: Value(updatedAtUtcMillis),
     completedAt: Value(completedAtUtcMillis),
+    deletedAt: Value(deletedAtUtcMillis),
   );
 }
 

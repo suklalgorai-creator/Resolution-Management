@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-/// Everyday Habit definition table (`Phase 5.1`, `v2` schema).
+/// Everyday Habit definition table (`Phase 5.1` + `Phase 5.1.1 v3` constraints).
 @DataClassName('HabitRow')
 class Habits extends Table {
   TextColumn get id => text()();
@@ -27,6 +27,7 @@ class Habits extends Table {
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
   IntColumn get archivedAt => integer().nullable()();
+  TextColumn get archivedLocalDate => text().nullable()();
   IntColumn get deletedAt => integer().nullable()();
 
   @override
@@ -35,10 +36,18 @@ class Habits extends Table {
   @override
   List<String> get customConstraints => [
     'CHECK (length(trim(title)) BETWEEN 1 AND 120)',
+    "CHECK (category IN ('health_fitness', 'mindfulness', 'learning', 'productivity', 'finance', 'lifestyle', 'other'))",
     "CHECK (status IN ('active', 'paused', 'archived'))",
+    "CHECK (pre_archive_status IS NULL OR pre_archive_status IN ('active', 'paused'))",
     'CHECK (target_quantity IS NULL OR target_quantity > 0)',
+    "CHECK (start_date LIKE '____-__-__')",
+    "CHECK (recurrence_type IN ('daily', 'selected_weekdays', 'custom_interval'))",
     'CHECK (interval_days IS NULL OR interval_days >= 1)',
+    "CHECK (recurrence_type != 'custom_interval' OR (interval_days IS NOT NULL AND interval_days >= 1))",
+    "CHECK (interval_anchor_date IS NULL OR interval_anchor_date LIKE '____-__-__')",
     'CHECK (preferred_time_minutes IS NULL OR (preferred_time_minutes BETWEEN 0 AND 1439))',
     'CHECK (expected_duration_minutes IS NULL OR expected_duration_minutes > 0)',
+    'CHECK (length(trim(timezone)) >= 1)',
+    "CHECK (archived_local_date IS NULL OR (archived_local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND strftime('%Y-%m-%d', archived_local_date) IS archived_local_date))",
   ];
 }

@@ -1,5 +1,8 @@
 import '../../../../core/utils/local_date.dart';
 import '../../../resolutions/domain/exceptions/domain_exceptions.dart';
+import '../entities/activity_log.dart';
+import '../entities/daily_task.dart';
+import '../enums/activity_log_event_type.dart';
 import '../enums/daily_task_status.dart';
 import 'historical_correction_policy.dart';
 
@@ -16,10 +19,14 @@ abstract final class DailyTaskLifecyclePolicy {
   }
 
   static bool requiresActivityLog({
+    DailyTaskStatus? from,
     required DailyTaskStatus to,
     bool isReversal = false,
   }) {
     if (isReversal) return true;
+    if (from != null && from.isResolved && to.isUnfinished) {
+      return true;
+    }
     return to == DailyTaskStatus.completed ||
         to == DailyTaskStatus.partiallyCompleted ||
         to == DailyTaskStatus.intentionallySkipped ||
@@ -91,7 +98,8 @@ abstract final class DailyTaskLifecyclePolicy {
       return isReversal && taskDate < today;
     }
     if (to == DailyTaskStatus.inProgress) {
-      return taskDate == today &&
+      return isReversal &&
+          taskDate == today &&
           (from == DailyTaskStatus.completed ||
               from == DailyTaskStatus.partiallyCompleted);
     }
@@ -124,5 +132,42 @@ abstract final class DailyTaskLifecyclePolicy {
         '"${to.storageKey}" for date ${taskDate.toIsoString()}.',
       );
     }
+  }
+
+  /// Validates an explicit reversal leaving a resolved state, requiring a valid
+  /// active non-reverted [ActivityLog] backing the prior outcome.
+  static ActivityLog assertValidReversalWithHistory({
+    required DailyTask task,
+    required List<ActivityLog> existingLogs,
+    required DailyTaskStatus targetStatus,
+    required LocalDate today,
+  }) {
+    if (!task.status.isResolved) {
+      throw InvalidLifecycleTransitionException(
+        'Cannot reverse unfinished daily task status "${task.status.storageKey}".',
+      );
+    }
+    assertTransitionAllowed(
+      from: task.status,
+      to: targetStatus,
+      taskDate: task.localDate,
+      today: today,
+      isReversal: true,
+    );
+    final currentLogs = existingLogs
+        .where((log) => log.dailyTaskId == task.id && log.isCurrent)
+        .toList(growable: false);
+    if (currentLogs.length != 1) {
+      throw const DomainValidationException(
+        'Reversal requires a single current ActivityLog entry for this task.',
+      );
+    }
+    final currentLog = currentLogs.single;
+    if (currentLog.eventType == ActivityLogEventType.reverted) {
+      throw const DomainValidationException(
+        'Cannot reverse an ActivityLog that is already reverted.',
+      );
+    }
+    return currentLog;
   }
 }

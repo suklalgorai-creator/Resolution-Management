@@ -24,6 +24,7 @@ final class DailyTask {
     required this.createdAtUtcMillis,
     required this.updatedAtUtcMillis,
     this.completedAtUtcMillis,
+    this.deletedAtUtcMillis,
   }) : assert(slotIndex >= 0);
 
   final String id;
@@ -43,6 +44,9 @@ final class DailyTask {
   final int createdAtUtcMillis;
   final int updatedAtUtcMillis;
   final int? completedAtUtcMillis;
+  final int? deletedAtUtcMillis;
+
+  bool get isDeleted => deletedAtUtcMillis != null;
 
   DailyTaskSourceKey get sourceKey => DailyTaskSourceKey(
     sourceType: sourceType,
@@ -53,6 +57,7 @@ final class DailyTask {
 
   DailyTask copyWith({
     String? titleSnapshot,
+    Object? scheduleVersionId = _taskSentinel,
     Object? categorySnapshot = _taskSentinel,
     Object? preferredTimeMinutes = _taskSentinel,
     Object? expectedDurationMinutes = _taskSentinel,
@@ -62,12 +67,15 @@ final class DailyTask {
     String? timezone,
     int? updatedAtUtcMillis,
     Object? completedAtUtcMillis = _taskSentinel,
+    Object? deletedAtUtcMillis = _taskSentinel,
   }) {
     return DailyTask(
       id: id,
       sourceType: sourceType,
       sourceId: sourceId,
-      scheduleVersionId: scheduleVersionId,
+      scheduleVersionId: identical(scheduleVersionId, _taskSentinel)
+          ? this.scheduleVersionId
+          : scheduleVersionId as String?,
       localDate: localDate,
       slotIndex: slotIndex,
       titleSnapshot: titleSnapshot ?? this.titleSnapshot,
@@ -93,6 +101,9 @@ final class DailyTask {
       completedAtUtcMillis: identical(completedAtUtcMillis, _taskSentinel)
           ? this.completedAtUtcMillis
           : completedAtUtcMillis as int?,
+      deletedAtUtcMillis: identical(deletedAtUtcMillis, _taskSentinel)
+          ? this.deletedAtUtcMillis
+          : deletedAtUtcMillis as int?,
     );
   }
 }

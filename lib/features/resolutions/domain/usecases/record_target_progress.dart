@@ -53,6 +53,7 @@ final class RecordTargetProgress {
     required double deltaValue,
     required LocalDate loggedLocalDate,
     String? note,
+    List<String> priorTaskActivityLogIds = const [],
   }) async {
     if (deltaValue < 0) {
       throw const DomainValidationException(
@@ -67,6 +68,7 @@ final class RecordTargetProgress {
       loggedLocalDate: loggedLocalDate,
       nowUtcMillis: _clock.nowUtc().millisecondsSinceEpoch,
       note: note?.trim(),
+      priorTaskActivityLogIds: priorTaskActivityLogIds,
     );
   }
 

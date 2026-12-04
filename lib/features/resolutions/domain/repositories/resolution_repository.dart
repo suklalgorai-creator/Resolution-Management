@@ -10,6 +10,8 @@ import '../entities/target_progress_entry.dart';
 abstract interface class ResolutionRepository {
   Stream<List<Resolution>> watchByStatuses(Set<ResolutionStatus> statuses);
 
+  Future<List<Resolution>> getByStatuses(Set<ResolutionStatus> statuses);
+
   Future<Resolution?> getById(String id);
 
   Future<void> saveResolution({
@@ -79,7 +81,9 @@ abstract interface class ResolutionRepository {
   Future<double> recordTargetProgress(TargetProgressEntry entry);
 
   /// Idempotently creates or updates an activity-linked target progress row
-  /// (setting `deltaValue = 0.0` on undo) and recomputes `achievedValue` atomically.
+  /// (setting `deltaValue = 0.0` on undo/reversal and updating prior log
+  /// attribution across [priorTaskActivityLogIds]) and recomputes `achievedValue`
+  /// atomically.
   Future<double> syncActivityTargetProgress({
     required String entryId,
     required String resolutionId,
@@ -88,6 +92,7 @@ abstract interface class ResolutionRepository {
     required LocalDate loggedLocalDate,
     required int nowUtcMillis,
     String? note,
+    List<String> priorTaskActivityLogIds = const [],
   });
 
   /// Appends a compensating adjustment entry reversing [entryId] (preventing

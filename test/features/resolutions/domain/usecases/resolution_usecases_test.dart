@@ -76,8 +76,11 @@ final class _SpyScheduleSyncPort implements DailyScheduleSyncPort {
 
   @override
   Future<List<ActivityLogSummary>> getActivityHistory(
-    String resolutionId,
-  ) async => const [];
+    String resolutionId, {
+    LocalDate? fromDate,
+    LocalDate? toDateInclusive,
+    int limit = 500,
+  }) async => const [];
 }
 
 final class _SpyReminderPort implements ResolutionReminderPort {

@@ -42,3 +42,12 @@ This repository contains the product requirements, critical analysis, engineerin
 
 9. **[09-phase5-1-implementation-report.md](docs/09-phase5-1-implementation-report.md)**  
    **Phase 5.1 Implementation Report:** Complete engineering verification report covering Daily Accountability & Habits domain/data foundations, `flutter_timezone` IANA resolution, Drift `v2` schema & transactional `v1 -> v2` migration, modularity audit, `drift_dev` `SchemaVerifier` limitation note, and Phase 5.2 readiness.
+
+10. **[10-phase5-1-independent-quality-audit.md](docs/10-phase5-1-independent-quality-audit.md)**  
+    **Phase 5.1 Independent Audit:** Read-only architecture, database, domain, timezone, security, and test-quality verification identifying pre-Phase 5.2 contract, lifecycle, constraint, and test gaps (`READY WITH CONDITIONS`).
+
+11. **[11-phase5-1-1-foundation-hardening-report.md](docs/11-phase5-1-1-foundation-hardening-report.md)**  
+    **Phase 5.1.1 Hardening Report:** Corrective implementation resolving audit findings (idempotent source-key upsert/cancellation/rollover contracts, reversal log consistency, pre-runApp & lifecycle-refresh timezone initialization, Drift `v3` constraints & Scenario G rollback tests, `Habit` module decoupling, and multi-slot consistency accuracy).
+
+12. **[12-phase5-2-implementation-report.md](docs/12-phase5-2-implementation-report.md)**  
+    **Phase 5.2 Implementation Report:** Daily Task Generation & Scheduling Engine covering effective-dated Resolution task expansion, independent Habit task generation, pause exclusion, dynamic flexible weekly targets, 14-day rolling horizon, serialized idempotent reconciliation, and concrete `DriftDailyScheduleSyncAdapter` integration.

@@ -1,5 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resolution_assistant/core/utils/local_date.dart';
+import 'package:resolution_assistant/features/daily_accountability/domain/entities/activity_log.dart';
+import 'package:resolution_assistant/features/daily_accountability/domain/entities/daily_task.dart';
+import 'package:resolution_assistant/features/daily_accountability/domain/enums/activity_log_event_type.dart';
+import 'package:resolution_assistant/features/daily_accountability/domain/enums/activity_source_type.dart';
 import 'package:resolution_assistant/features/daily_accountability/domain/enums/daily_task_status.dart';
 import 'package:resolution_assistant/features/daily_accountability/domain/policies/daily_task_lifecycle_policy.dart';
 import 'package:resolution_assistant/features/daily_accountability/domain/policies/historical_correction_policy.dart';
@@ -188,8 +192,18 @@ void main() {
           to: DailyTaskStatus.inProgress,
           taskDate: today,
           today: today,
+          isReversal: true,
         ),
         isTrue,
+      );
+      expect(
+        DailyTaskLifecyclePolicy.canTransition(
+          from: DailyTaskStatus.completed,
+          to: DailyTaskStatus.inProgress,
+          taskDate: today,
+          today: today,
+        ),
+        isFalse,
       );
     });
 
@@ -385,5 +399,197 @@ void main() {
         throwsA(isA<DomainValidationException>()),
       );
     });
+  });
+
+  group('Phase 5.1.1 lifecycle consistency & boundary hardening', () {
+    test(
+      'enforces reversal flag for completed/partial -> inProgress and blocks skip/missed -> inProgress',
+      () {
+        expect(
+          DailyTaskLifecyclePolicy.canTransition(
+            from: DailyTaskStatus.partiallyCompleted,
+            to: DailyTaskStatus.inProgress,
+            taskDate: today,
+            today: today,
+          ),
+          isFalse,
+        );
+        expect(
+          DailyTaskLifecyclePolicy.canTransition(
+            from: DailyTaskStatus.partiallyCompleted,
+            to: DailyTaskStatus.inProgress,
+            taskDate: today,
+            today: today,
+            isReversal: true,
+          ),
+          isTrue,
+        );
+        expect(
+          DailyTaskLifecyclePolicy.canTransition(
+            from: DailyTaskStatus.partiallyCompleted,
+            to: DailyTaskStatus.inProgress,
+            taskDate: boundary30DaysAgo,
+            today: today,
+            isReversal: true,
+          ),
+          isFalse,
+        );
+        expect(
+          DailyTaskLifecyclePolicy.canTransition(
+            from: DailyTaskStatus.intentionallySkipped,
+            to: DailyTaskStatus.inProgress,
+            taskDate: today,
+            today: today,
+            isReversal: true,
+          ),
+          isFalse,
+        );
+        expect(
+          DailyTaskLifecyclePolicy.canTransition(
+            from: DailyTaskStatus.missed,
+            to: DailyTaskStatus.inProgress,
+            taskDate: boundary30DaysAgo,
+            today: today,
+            isReversal: true,
+          ),
+          isFalse,
+        );
+
+        // requiresActivityLog stays consistent when leaving any resolved status.
+        expect(
+          DailyTaskLifecyclePolicy.requiresActivityLog(
+            from: DailyTaskStatus.completed,
+            to: DailyTaskStatus.inProgress,
+          ),
+          isTrue,
+        );
+        expect(
+          DailyTaskLifecyclePolicy.requiresActivityLog(
+            from: DailyTaskStatus.partiallyCompleted,
+            to: DailyTaskStatus.inProgress,
+          ),
+          isTrue,
+        );
+        expect(
+          DailyTaskLifecyclePolicy.requiresActivityLog(
+            from: DailyTaskStatus.completed,
+            to: DailyTaskStatus.notStarted,
+          ),
+          isTrue,
+        );
+      },
+    );
+
+    test(
+      'assertValidReversalWithHistory rejects missing or already-reverted history',
+      () {
+        final completedTask = DailyTask(
+          id: 'task-rev-1',
+          sourceType: ActivitySourceType.resolution,
+          sourceId: 'res-1',
+          localDate: today,
+          titleSnapshot: 'Study',
+          status: DailyTaskStatus.completed,
+          timezone: 'Asia/Kolkata',
+          createdAtUtcMillis: 1000,
+          updatedAtUtcMillis: 2000,
+          completedAtUtcMillis: 2000,
+        );
+
+        expect(
+          () => DailyTaskLifecyclePolicy.assertValidReversalWithHistory(
+            task: completedTask,
+            existingLogs: const [],
+            targetStatus: DailyTaskStatus.inProgress,
+            today: today,
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        final revertedOnlyLog = ActivityLog(
+          id: 'log-rev',
+          dailyTaskId: 'task-rev-1',
+          sourceType: ActivitySourceType.resolution,
+          sourceId: 'res-1',
+          loggedLocalDate: today,
+          eventType: ActivityLogEventType.reverted,
+          isCurrent: true,
+          timezone: 'Asia/Kolkata',
+          occurredAtUtcMillis: 2500,
+          createdAtUtcMillis: 2500,
+        );
+        expect(
+          () => DailyTaskLifecyclePolicy.assertValidReversalWithHistory(
+            task: completedTask,
+            existingLogs: [revertedOnlyLog],
+            targetStatus: DailyTaskStatus.notStarted,
+            today: today,
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        final activeLog = ActivityLog(
+          id: 'log-ok',
+          dailyTaskId: 'task-rev-1',
+          sourceType: ActivitySourceType.resolution,
+          sourceId: 'res-1',
+          loggedLocalDate: today,
+          eventType: ActivityLogEventType.completed,
+          isCurrent: true,
+          timezone: 'Asia/Kolkata',
+          occurredAtUtcMillis: 2000,
+          createdAtUtcMillis: 2000,
+        );
+        final matched = DailyTaskLifecyclePolicy.assertValidReversalWithHistory(
+          task: completedTask,
+          existingLogs: [activeLog],
+          targetStatus: DailyTaskStatus.inProgress,
+          today: today,
+        );
+        expect(matched.id, 'log-ok');
+      },
+    );
+
+    test(
+      'HistoricalCorrectionPolicy handles year boundaries and leap days accurately',
+      () {
+        const jan10 = LocalDate(2026, 1, 10);
+        expect(
+          HistoricalCorrectionPolicy.isEditableDate(
+            const LocalDate(2025, 12, 11), // 30 days across year boundary
+            today: jan10,
+          ),
+          isTrue,
+        );
+        expect(
+          HistoricalCorrectionPolicy.isEditableDate(
+            const LocalDate(2025, 12, 10), // 31 days ago
+            today: jan10,
+          ),
+          isFalse,
+        );
+
+        // Leap year 2024: Feb has 29 days, so March 1 - 30 days = Jan 31.
+        const mar1Leap = LocalDate(2024, 3, 1);
+        expect(
+          HistoricalCorrectionPolicy.oldestPermittedDate(mar1Leap),
+          const LocalDate(2024, 1, 31),
+        );
+        expect(
+          HistoricalCorrectionPolicy.isEditableDate(
+            const LocalDate(2024, 2, 29),
+            today: mar1Leap,
+          ),
+          isTrue,
+        );
+        expect(
+          HistoricalCorrectionPolicy.isEditableDate(
+            const LocalDate(2024, 1, 30),
+            today: mar1Leap,
+          ),
+          isFalse,
+        );
+      },
+    );
   });
 }

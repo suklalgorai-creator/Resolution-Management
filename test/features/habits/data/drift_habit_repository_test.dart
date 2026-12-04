@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resolution_assistant/core/database/app_database.dart';
@@ -197,6 +198,193 @@ void main() {
         final history = await repository.getPauseHistory('h-1');
         expect(history.map((p) => p.id), ['hp-1', 'hp-2']);
         expect(history.every((p) => !p.isCurrentlyPaused), isTrue);
+      },
+    );
+
+    test(
+      'Phase 5.1.1 validates recurrence/quantity/pause invariants and fetches pause history in bulk',
+      () async {
+        // Selected weekdays with zero bitmask rejected.
+        expect(
+          () => repository.saveHabit(
+            const Habit(
+              id: 'bad-mask',
+              title: 'Zero Days',
+              category: HabitCategory.learning,
+              status: HabitStatus.active,
+              startDate: LocalDate(2026, 6, 1),
+              recurrenceType: HabitRecurrenceType.selectedWeekdays,
+              selectedDaysMask: 0,
+              timezone: 'Asia/Kolkata',
+              createdAtUtcMillis: 1000,
+              updatedAtUtcMillis: 1000,
+            ),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        // Custom interval missing intervalDays rejected.
+        expect(
+          () => repository.saveHabit(
+            const Habit(
+              id: 'bad-interval',
+              title: 'Null Interval',
+              category: HabitCategory.learning,
+              status: HabitStatus.active,
+              startDate: LocalDate(2026, 6, 1),
+              recurrenceType: HabitRecurrenceType.customInterval,
+              selectedDaysMask: ResolutionSchedule.allDaysMask,
+              timezone: 'Asia/Kolkata',
+              createdAtUtcMillis: 1000,
+              updatedAtUtcMillis: 1000,
+            ),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        // Target quantity without unit rejected.
+        expect(
+          () => repository.saveHabit(
+            const Habit(
+              id: 'bad-unit',
+              title: 'Missing Unit',
+              category: HabitCategory.healthFitness,
+              status: HabitStatus.active,
+              targetQuantity: 2.0,
+              startDate: LocalDate(2026, 6, 1),
+              recurrenceType: HabitRecurrenceType.daily,
+              selectedDaysMask: ResolutionSchedule.allDaysMask,
+              timezone: 'Asia/Kolkata',
+              createdAtUtcMillis: 1000,
+              updatedAtUtcMillis: 1000,
+            ),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        // Inverted pause/resume date rejected by HabitValidator before hitting SQLite.
+        final h1 = _buildHabit(id: 'bulk-1');
+        final h2 = _buildHabit(id: 'bulk-2');
+        await repository.saveHabit(h1);
+        await repository.saveHabit(h2);
+
+        expect(
+          () => repository.applyResume(
+            habit: h1.copyWith(
+              status: HabitStatus.active,
+              updatedAtUtcMillis: 3000,
+            ),
+            closedPause: const HabitPauseRecord(
+              id: 'bad-pause',
+              habitId: 'bulk-1',
+              pausedAtUtcMillis: 2000,
+              pausedLocalDate: LocalDate(2026, 6, 10),
+              resumedAtUtcMillis: 2500,
+              resumedLocalDate: LocalDate(2026, 6, 9),
+            ),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        // Bulk pause history query eliminates N+1 lookups cleanly.
+        await repository.applyPause(
+          habit: h1.copyWith(
+            status: HabitStatus.paused,
+            updatedAtUtcMillis: 2000,
+          ),
+          pauseRecord: const HabitPauseRecord(
+            id: 'hp-bulk-1',
+            habitId: 'bulk-1',
+            pausedAtUtcMillis: 2000,
+            pausedLocalDate: LocalDate(2026, 6, 10),
+          ),
+        );
+
+        final grouped = await repository.getPauseHistoryForHabits({
+          'bulk-1',
+          'bulk-2',
+        });
+        expect(grouped['bulk-1']?.map((p) => p.id), ['hp-bulk-1']);
+        expect(grouped['bulk-2'], isEmpty);
+      },
+    );
+
+    test(
+      'Batch 0 v4 validates archivedLocalDate domain & SQLite CHECK invariants and copyWith clearing',
+      () async {
+        // Legacy archived Habit without archivedLocalDate remains valid.
+        final legacyArchived = _buildHabit(
+          id: 'hab-legacy-arch',
+          status: HabitStatus.archived,
+          archivedAt: 5000,
+        );
+        await repository.saveHabit(legacyArchived);
+        final fetchedLegacy = await repository.getHabitById('hab-legacy-arch');
+        expect(fetchedLegacy?.archivedLocalDate, isNull);
+
+        // Archived Habit with archivedLocalDate persists, round-trips, and clears via copyWith.
+        final v4Archived = legacyArchived.copyWith(
+          archivedLocalDate: const LocalDate(2024, 2, 29),
+        );
+        await repository.saveHabit(v4Archived);
+        expect(
+          (await repository.getHabitById('hab-legacy-arch'))?.archivedLocalDate,
+          const LocalDate(2024, 2, 29),
+        );
+
+        final unarchivedCleared = v4Archived.copyWith(
+          status: HabitStatus.paused,
+          preArchiveStatus: null,
+          archivedAtUtcMillis: null,
+          archivedLocalDate: null,
+        );
+        await repository.saveHabit(unarchivedCleared);
+        final fetchedRestored = await repository.getHabitById(
+          'hab-legacy-arch',
+        );
+        expect(fetchedRestored?.status, HabitStatus.paused);
+        expect(fetchedRestored?.archivedLocalDate, isNull);
+
+        // Non-archived Habit with non-null archivedLocalDate rejected by HabitValidator.
+        expect(
+          () => repository.saveHabit(
+            _buildHabit(
+              id: 'bad-active-arch-date',
+              status: HabitStatus.active,
+            ).copyWith(archivedLocalDate: const LocalDate(2026, 6, 15)),
+          ),
+          throwsA(isA<DomainValidationException>()),
+        );
+
+        // Direct SQLite CHECK rejects non-digits, invalid months, overflows, non-leap Feb 29.
+        for (final badDate in const [
+          'abcd-ef-gh',
+          '2026-13-01',
+          '2026-04-31',
+          '2026-02-30',
+          '2026-02-29',
+        ]) {
+          await expectLater(
+            db
+                .into(db.habits)
+                .insert(
+                  HabitsCompanion.insert(
+                    id: 'sql-bad-$badDate',
+                    title: 'Bad Date',
+                    category: 'health_fitness',
+                    status: 'archived',
+                    startDate: '2026-06-01',
+                    recurrenceType: 'daily',
+                    selectedDaysMask: 127,
+                    timezone: 'UTC',
+                    createdAt: 1000,
+                    updatedAt: 1000,
+                    archivedLocalDate: Value(badDate),
+                  ),
+                ),
+            throwsA(isA<SqliteException>()),
+          );
+        }
       },
     );
   });

@@ -19,6 +19,13 @@ class ResolutionLocalDataSource {
     return query.watch();
   }
 
+  Future<List<ResolutionRow>> getByStatuses(Set<String> statusKeys) {
+    final query = _db.select(_db.resolutions)
+      ..where((t) => t.deletedAt.isNull() & t.status.isIn(statusKeys))
+      ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]);
+    return query.get();
+  }
+
   Future<ResolutionRow?> getResolutionById(String id) {
     final query = _db.select(_db.resolutions)
       ..where((t) => t.id.equals(id) & t.deletedAt.isNull());
@@ -238,14 +245,29 @@ class ResolutionLocalDataSource {
     required String loggedLocalDate,
     required int nowUtcMillis,
     String? note,
+    List<String> priorTaskActivityLogIds = const [],
   }) {
     return _db.transaction(() async {
-      final existing =
+      var existing =
           await (_db.select(_db.targetProgressLogs)
                 ..where((t) => t.sourceActivityLogId.equals(activityLogId)))
               .getSingleOrNull();
 
+      if (existing == null && priorTaskActivityLogIds.isNotEmpty) {
+        final priorMatches =
+            await (_db.select(_db.targetProgressLogs)..where(
+                  (t) => t.sourceActivityLogId.isIn(priorTaskActivityLogIds),
+                ))
+                .get();
+        if (priorMatches.isNotEmpty) {
+          existing = priorMatches.first;
+        }
+      }
+
       if (existing == null) {
+        if (deltaValue == 0.0) {
+          return _recomputeAchievedValue(resolutionId);
+        }
         await _db
             .into(_db.targetProgressLogs)
             .insert(
@@ -263,8 +285,9 @@ class ResolutionLocalDataSource {
       } else {
         await (_db.update(
           _db.targetProgressLogs,
-        )..where((t) => t.id.equals(existing.id))).write(
+        )..where((t) => t.id.equals(existing!.id))).write(
           TargetProgressLogsCompanion(
+            sourceActivityLogId: Value(activityLogId),
             deltaValue: Value(deltaValue),
             loggedLocalDate: Value(loggedLocalDate),
             note: Value(note),

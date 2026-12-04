@@ -46,7 +46,12 @@ final resolutionDetailProvider = FutureProvider.autoDispose
       final milestones = await repo.getMilestones(resolutionId);
       final pauses = await repo.getPauseHistory(resolutionId);
       final audits = await repo.getAuditEvents(resolutionId);
-      final activities = await scheduleSync.getActivityHistory(resolutionId);
+      final activities = await scheduleSync.getActivityHistory(
+        resolutionId,
+        fromDate: resolution.startDate,
+        toDateInclusive: today,
+        limit: 500,
+      );
 
       final timeCalc = ref.watch(timeProgressCalculatorProvider);
       final consistencyCalc = ref.watch(activityConsistencyCalculatorProvider);

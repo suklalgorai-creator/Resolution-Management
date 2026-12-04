@@ -600,4 +600,152 @@ void main() {
       },
     );
   });
+
+  group('ActivityConsistencyCalculator Phase 5.1.1 multi-slot & partial rules', () {
+    const consistencyCalculator = ActivityConsistencyCalculator();
+
+    test(
+      'preserves multiple scheduled slots on the same day without fractional partial credit',
+      () {
+        const start = LocalDate(2026, 6, 15);
+        const today = LocalDate(2026, 6, 16);
+        final resolution = _makeResolution(
+          id: 'multi-slot-res',
+          startDate: start,
+          endDate: const LocalDate(2026, 6, 30),
+          firstActivatedLocalDate: start,
+        );
+        final schedule = const ResolutionSchedule(
+          id: 'sched-daily',
+          resolutionId: 'multi-slot-res',
+          recurrenceType: RecurrenceType.daily,
+          selectedDaysMask: ResolutionSchedule.allDaysMask,
+          effectiveFrom: start,
+          createdAtUtcMillis: 1000,
+        );
+
+        final result = consistencyCalculator.calculate(
+          resolution: resolution,
+          schedules: [schedule],
+          pauseHistory: const [],
+          activityHistory: const [
+            // June 15: slot 0 completed, slot 1 partiallyCompleted -> both counted separately, no 0.5 credit!
+            ActivityLogSummary(
+              activityLogId: 'a-1',
+              resolutionId: 'multi-slot-res',
+              localDate: start,
+              slotIndex: 0,
+              status: DailyTaskStatus.completed,
+            ),
+            ActivityLogSummary(
+              activityLogId: 'a-2',
+              resolutionId: 'multi-slot-res',
+              localDate: start,
+              slotIndex: 1,
+              status: DailyTaskStatus.partiallyCompleted,
+            ),
+            // June 16 (today): slot 0 completed, slot 1 still notStarted (skipped per BR-08).
+            ActivityLogSummary(
+              activityLogId: 'a-3',
+              resolutionId: 'multi-slot-res',
+              localDate: today,
+              slotIndex: 0,
+              status: DailyTaskStatus.completed,
+            ),
+            ActivityLogSummary(
+              activityLogId: 'a-4',
+              resolutionId: 'multi-slot-res',
+              localDate: today,
+              slotIndex: 1,
+              status: DailyTaskStatus.notStarted,
+            ),
+          ],
+          today: today,
+        );
+
+        expect(
+          result.eligibleCount,
+          3,
+        ); // 2 slots on June 15 + 1 resolved slot on June 16
+        expect(result.completedCount, 2);
+        expect(result.partialCount, 1);
+        expect(result.missedCount, 0);
+        expect(result.percent, closeTo(66.666, 0.01));
+      },
+    );
+  });
+
+  group('ActivityConsistencyCalculator Phase 5.1.1 multi-slot & partial rules', () {
+    const consistencyCalculator = ActivityConsistencyCalculator();
+
+    test(
+      'preserves multiple scheduled slots on the same day without fractional partial credit',
+      () {
+        const start = LocalDate(2026, 6, 15);
+        const today = LocalDate(2026, 6, 16);
+        final resolution = _makeResolution(
+          id: 'multi-slot-res',
+          startDate: start,
+          endDate: const LocalDate(2026, 6, 30),
+          firstActivatedLocalDate: start,
+        );
+        final schedule = const ResolutionSchedule(
+          id: 'sched-daily',
+          resolutionId: 'multi-slot-res',
+          recurrenceType: RecurrenceType.daily,
+          selectedDaysMask: ResolutionSchedule.allDaysMask,
+          effectiveFrom: start,
+          createdAtUtcMillis: 1000,
+        );
+
+        final result = consistencyCalculator.calculate(
+          resolution: resolution,
+          schedules: [schedule],
+          pauseHistory: const [],
+          activityHistory: const [
+            // June 15: slot 0 completed, slot 1 partiallyCompleted -> both counted separately, no 0.5 credit!
+            ActivityLogSummary(
+              activityLogId: 'a-1',
+              resolutionId: 'multi-slot-res',
+              localDate: start,
+              slotIndex: 0,
+              status: DailyTaskStatus.completed,
+            ),
+            ActivityLogSummary(
+              activityLogId: 'a-2',
+              resolutionId: 'multi-slot-res',
+              localDate: start,
+              slotIndex: 1,
+              status: DailyTaskStatus.partiallyCompleted,
+            ),
+            // June 16 (today): slot 0 completed, slot 1 still notStarted (skipped per BR-08).
+            ActivityLogSummary(
+              activityLogId: 'a-3',
+              resolutionId: 'multi-slot-res',
+              localDate: today,
+              slotIndex: 0,
+              status: DailyTaskStatus.completed,
+            ),
+            ActivityLogSummary(
+              activityLogId: 'a-4',
+              resolutionId: 'multi-slot-res',
+              localDate: today,
+              slotIndex: 1,
+              status: DailyTaskStatus.notStarted,
+            ),
+          ],
+          today: today,
+        );
+
+        expect(
+          result.eligibleCount,
+          3,
+        ); // 2 slots on June 15 + 1 resolved slot on June 16
+        expect(result.completedCount, 2);
+        expect(result.partialCount, 1);
+        expect(result.missedCount, 0);
+        expect(result.percent, closeTo(66.666, 0.01));
+      },
+    );
+  });
 }

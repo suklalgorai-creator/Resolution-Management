@@ -6892,6 +6892,18 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, HabitRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _archivedLocalDateMeta = const VerificationMeta(
+    'archivedLocalDate',
+  );
+  @override
+  late final GeneratedColumn<String> archivedLocalDate =
+      GeneratedColumn<String>(
+        'archived_local_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
   );
@@ -6928,6 +6940,7 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, HabitRow> {
     createdAt,
     updatedAt,
     archivedAt,
+    archivedLocalDate,
     deletedAt,
   ];
   @override
@@ -7136,6 +7149,15 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, HabitRow> {
         archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
       );
     }
+    if (data.containsKey('archived_local_date')) {
+      context.handle(
+        _archivedLocalDateMeta,
+        archivedLocalDate.isAcceptableOrUnknown(
+          data['archived_local_date']!,
+          _archivedLocalDateMeta,
+        ),
+      );
+    }
     if (data.containsKey('deleted_at')) {
       context.handle(
         _deletedAtMeta,
@@ -7243,6 +7265,10 @@ class $HabitsTable extends Habits with TableInfo<$HabitsTable, HabitRow> {
         DriftSqlType.int,
         data['${effectivePrefix}archived_at'],
       ),
+      archivedLocalDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}archived_local_date'],
+      ),
       deletedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}deleted_at'],
@@ -7280,6 +7306,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
   final int createdAt;
   final int updatedAt;
   final int? archivedAt;
+  final String? archivedLocalDate;
   final int? deletedAt;
   const HabitRow({
     required this.id,
@@ -7305,6 +7332,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
     required this.createdAt,
     required this.updatedAt,
     this.archivedAt,
+    this.archivedLocalDate,
     this.deletedAt,
   });
   @override
@@ -7354,6 +7382,9 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
     map['updated_at'] = Variable<int>(updatedAt);
     if (!nullToAbsent || archivedAt != null) {
       map['archived_at'] = Variable<int>(archivedAt);
+    }
+    if (!nullToAbsent || archivedLocalDate != null) {
+      map['archived_local_date'] = Variable<String>(archivedLocalDate);
     }
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<int>(deletedAt);
@@ -7408,6 +7439,9 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
       archivedAt: archivedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(archivedAt),
+      archivedLocalDate: archivedLocalDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedLocalDate),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
@@ -7451,6 +7485,9 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
       createdAt: serializer.fromJson<int>(json['createdAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       archivedAt: serializer.fromJson<int?>(json['archivedAt']),
+      archivedLocalDate: serializer.fromJson<String?>(
+        json['archivedLocalDate'],
+      ),
       deletedAt: serializer.fromJson<int?>(json['deletedAt']),
     );
   }
@@ -7483,6 +7520,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
       'createdAt': serializer.toJson<int>(createdAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
       'archivedAt': serializer.toJson<int?>(archivedAt),
+      'archivedLocalDate': serializer.toJson<String?>(archivedLocalDate),
       'deletedAt': serializer.toJson<int?>(deletedAt),
     };
   }
@@ -7511,6 +7549,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
     int? createdAt,
     int? updatedAt,
     Value<int?> archivedAt = const Value.absent(),
+    Value<String?> archivedLocalDate = const Value.absent(),
     Value<int?> deletedAt = const Value.absent(),
   }) => HabitRow(
     id: id ?? this.id,
@@ -7548,6 +7587,9 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
+    archivedLocalDate: archivedLocalDate.present
+        ? archivedLocalDate.value
+        : this.archivedLocalDate,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
   );
   HabitRow copyWithCompanion(HabitsCompanion data) {
@@ -7603,6 +7645,9 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
       archivedAt: data.archivedAt.present
           ? data.archivedAt.value
           : this.archivedAt,
+      archivedLocalDate: data.archivedLocalDate.present
+          ? data.archivedLocalDate.value
+          : this.archivedLocalDate,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
     );
   }
@@ -7633,6 +7678,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('archivedAt: $archivedAt, ')
+          ..write('archivedLocalDate: $archivedLocalDate, ')
           ..write('deletedAt: $deletedAt')
           ..write(')'))
         .toString();
@@ -7663,6 +7709,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
     createdAt,
     updatedAt,
     archivedAt,
+    archivedLocalDate,
     deletedAt,
   ]);
   @override
@@ -7692,6 +7739,7 @@ class HabitRow extends DataClass implements Insertable<HabitRow> {
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.archivedAt == this.archivedAt &&
+          other.archivedLocalDate == this.archivedLocalDate &&
           other.deletedAt == this.deletedAt);
 }
 
@@ -7719,6 +7767,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
   final Value<int> createdAt;
   final Value<int> updatedAt;
   final Value<int?> archivedAt;
+  final Value<String?> archivedLocalDate;
   final Value<int?> deletedAt;
   final Value<int> rowid;
   const HabitsCompanion({
@@ -7745,6 +7794,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.archivedAt = const Value.absent(),
+    this.archivedLocalDate = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -7772,6 +7822,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
     required int createdAt,
     required int updatedAt,
     this.archivedAt = const Value.absent(),
+    this.archivedLocalDate = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -7808,6 +7859,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
     Expression<int>? archivedAt,
+    Expression<String>? archivedLocalDate,
     Expression<int>? deletedAt,
     Expression<int>? rowid,
   }) {
@@ -7839,6 +7891,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (archivedAt != null) 'archived_at': archivedAt,
+      if (archivedLocalDate != null) 'archived_local_date': archivedLocalDate,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -7868,6 +7921,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
     Value<int>? createdAt,
     Value<int>? updatedAt,
     Value<int?>? archivedAt,
+    Value<String?>? archivedLocalDate,
     Value<int?>? deletedAt,
     Value<int>? rowid,
   }) {
@@ -7897,6 +7951,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       archivedAt: archivedAt ?? this.archivedAt,
+      archivedLocalDate: archivedLocalDate ?? this.archivedLocalDate,
       deletedAt: deletedAt ?? this.deletedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -7978,6 +8033,9 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
     if (archivedAt.present) {
       map['archived_at'] = Variable<int>(archivedAt.value);
     }
+    if (archivedLocalDate.present) {
+      map['archived_local_date'] = Variable<String>(archivedLocalDate.value);
+    }
     if (deletedAt.present) {
       map['deleted_at'] = Variable<int>(deletedAt.value);
     }
@@ -8013,6 +8071,7 @@ class HabitsCompanion extends UpdateCompanion<HabitRow> {
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('archivedAt: $archivedAt, ')
+          ..write('archivedLocalDate: $archivedLocalDate, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -13050,6 +13109,7 @@ typedef $$HabitsTableCreateCompanionBuilder =
       required int createdAt,
       required int updatedAt,
       Value<int?> archivedAt,
+      Value<String?> archivedLocalDate,
       Value<int?> deletedAt,
       Value<int> rowid,
     });
@@ -13078,6 +13138,7 @@ typedef $$HabitsTableUpdateCompanionBuilder =
       Value<int> createdAt,
       Value<int> updatedAt,
       Value<int?> archivedAt,
+      Value<String?> archivedLocalDate,
       Value<int?> deletedAt,
       Value<int> rowid,
     });
@@ -13229,6 +13290,11 @@ class $$HabitsTableFilterComposer
 
   ColumnFilters<int> get archivedAt => $composableBuilder(
     column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get archivedLocalDate => $composableBuilder(
+    column: $table.archivedLocalDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -13387,6 +13453,11 @@ class $$HabitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get archivedLocalDate => $composableBuilder(
+    column: $table.archivedLocalDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get deletedAt => $composableBuilder(
     column: $table.deletedAt,
     builder: (column) => ColumnOrderings(column),
@@ -13499,6 +13570,11 @@ class $$HabitsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get archivedLocalDate => $composableBuilder(
+    column: $table.archivedLocalDate,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get deletedAt =>
       $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
@@ -13580,6 +13656,7 @@ class $$HabitsTableTableManager
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<int?> archivedAt = const Value.absent(),
+                Value<String?> archivedLocalDate = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => HabitsCompanion(
@@ -13606,6 +13683,7 @@ class $$HabitsTableTableManager
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 archivedAt: archivedAt,
+                archivedLocalDate: archivedLocalDate,
                 deletedAt: deletedAt,
                 rowid: rowid,
               ),
@@ -13634,6 +13712,7 @@ class $$HabitsTableTableManager
                 required int createdAt,
                 required int updatedAt,
                 Value<int?> archivedAt = const Value.absent(),
+                Value<String?> archivedLocalDate = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => HabitsCompanion.insert(
@@ -13660,6 +13739,7 @@ class $$HabitsTableTableManager
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 archivedAt: archivedAt,
+                archivedLocalDate: archivedLocalDate,
                 deletedAt: deletedAt,
                 rowid: rowid,
               ),

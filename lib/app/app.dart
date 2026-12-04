@@ -1,19 +1,54 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_mode_provider.dart';
-import '../features/resolutions/presentation/providers/resolution_providers.dart';
 import 'router/app_router.dart';
+import 'sync/app_sync_controller.dart';
 
-class ResolutionAssistantApp extends ConsumerWidget {
+class ResolutionAssistantApp extends ConsumerStatefulWidget {
   const ResolutionAssistantApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ResolutionAssistantApp> createState() =>
+      _ResolutionAssistantAppState();
+}
+
+class _ResolutionAssistantAppState
+    extends ConsumerState<ResolutionAssistantApp> {
+  late final AppLifecycleListener _lifecycleListener;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleListener = AppLifecycleListener(onResume: _handleResume);
+    Future.microtask(() {
+      if (mounted) {
+        unawaited(
+          ref.read(appSyncControllerProvider.notifier).triggerStartupSync(),
+        );
+      }
+    });
+  }
+
+  Future<void> _handleResume() async {
+    if (!mounted) return;
+    await ref.read(appSyncControllerProvider.notifier).triggerResumeSync();
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
-    ref.watch(appTimezoneInitProvider);
+    ref.watch(appSyncControllerProvider);
 
     return MaterialApp.router(
       title: 'Resolution Assistant',

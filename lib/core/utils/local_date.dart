@@ -7,13 +7,15 @@ final class LocalDate implements Comparable<LocalDate> {
   factory LocalDate.fromDateTime(DateTime dt) =>
       LocalDate(dt.year, dt.month, dt.day);
 
+  static final RegExp _strictIsoDatePattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
   factory LocalDate.parse(String iso) {
-    final parts = iso.split('-');
-    if (parts.length != 3) {
+    if (!_strictIsoDatePattern.hasMatch(iso)) {
       throw FormatException(
         'Invalid LocalDate format (expected YYYY-MM-DD): $iso',
       );
     }
+    final parts = iso.split('-');
     final year = int.parse(parts[0]);
     final month = int.parse(parts[1]);
     final day = int.parse(parts[2]);

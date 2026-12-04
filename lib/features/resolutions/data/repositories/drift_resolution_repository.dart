@@ -26,6 +26,14 @@ class DriftResolutionRepository implements ResolutionRepository {
   }
 
   @override
+  Future<List<Resolution>> getByStatuses(Set<ResolutionStatus> statuses) async {
+    if (statuses.isEmpty) return const [];
+    final keys = statuses.map((s) => s.storageKey).toSet();
+    final rows = await _localDataSource.getByStatuses(keys);
+    return rows.map((r) => r.toDomain()).toList(growable: false);
+  }
+
+  @override
   Future<Resolution?> getById(String id) async {
     final row = await _localDataSource.getResolutionById(id);
     return row?.toDomain();
@@ -209,6 +217,7 @@ class DriftResolutionRepository implements ResolutionRepository {
     required LocalDate loggedLocalDate,
     required int nowUtcMillis,
     String? note,
+    List<String> priorTaskActivityLogIds = const [],
   }) {
     return _localDataSource.syncActivityTargetProgress(
       entryId: entryId,
@@ -218,6 +227,7 @@ class DriftResolutionRepository implements ResolutionRepository {
       loggedLocalDate: loggedLocalDate.toIsoString(),
       nowUtcMillis: nowUtcMillis,
       note: note,
+      priorTaskActivityLogIds: priorTaskActivityLogIds,
     );
   }
 

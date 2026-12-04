@@ -1,17 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resolution_assistant/core/utils/local_date.dart';
+import 'package:resolution_assistant/core/utils/weekday_mask.dart';
 import 'package:resolution_assistant/features/habits/domain/entities/habit.dart';
 import 'package:resolution_assistant/features/habits/domain/entities/habit_pause_record.dart';
 import 'package:resolution_assistant/features/habits/domain/policies/habit_lifecycle_policy.dart';
 import 'package:resolution_assistant/features/habits/domain/services/habit_recurrence_evaluator.dart';
-import 'package:resolution_assistant/features/resolutions/domain/entities/resolution_schedule.dart';
 import 'package:resolution_assistant/features/resolutions/domain/exceptions/domain_exceptions.dart';
 
 Habit _buildHabit({
   HabitStatus status = HabitStatus.active,
   HabitRecurrenceType recurrenceType = HabitRecurrenceType.daily,
   LocalDate? startDate,
-  int selectedDaysMask = ResolutionSchedule.allDaysMask,
+  int selectedDaysMask = WeekdayMask.allDays,
   int? intervalDays,
   LocalDate? intervalAnchorDate,
 }) {
@@ -118,9 +118,7 @@ void main() {
     test('matches selected weekdays bitmask accurately', () {
       // 2026-06-15 is Monday.
       final monWedFri =
-          ResolutionSchedule.mondayMask |
-          ResolutionSchedule.wednesdayMask |
-          ResolutionSchedule.fridayMask;
+          WeekdayMask.monday | WeekdayMask.wednesday | WeekdayMask.friday;
       final habit = _buildHabit(
         recurrenceType: HabitRecurrenceType.selectedWeekdays,
         selectedDaysMask: monWedFri,
@@ -260,5 +258,77 @@ void main() {
         isFalse,
       );
     });
+
+    test(
+      'handles week/month/leap-day boundaries and invalid intervals cleanly',
+      () {
+        // Mid-week Wednesday start with Sunday + Monday mask across week wrap.
+        final habit = _buildHabit(
+          startDate: const LocalDate(2024, 2, 28), // Wed in leap year
+          recurrenceType: HabitRecurrenceType.selectedWeekdays,
+          selectedDaysMask: WeekdayMask.sunday | WeekdayMask.monday,
+        );
+        const leapToday = LocalDate(2024, 3, 5);
+
+        expect(
+          evaluator.isEligibleOn(
+            habit: habit,
+            pauseHistory: const [],
+            date: const LocalDate(2024, 2, 29), // Thu leap day
+            today: leapToday,
+          ),
+          isFalse,
+        );
+        expect(
+          evaluator.isEligibleOn(
+            habit: habit,
+            pauseHistory: const [],
+            date: const LocalDate(2024, 3, 3), // Sunday
+            today: leapToday,
+          ),
+          isTrue,
+        );
+        expect(
+          evaluator.isEligibleOn(
+            habit: habit,
+            pauseHistory: const [],
+            date: const LocalDate(2024, 3, 4), // Monday
+            today: leapToday,
+          ),
+          isTrue,
+        );
+
+        // Leap day interval recurrence anchored on Feb 29.
+        final leapIntervalHabit = _buildHabit(
+          startDate: const LocalDate(2024, 2, 29),
+          recurrenceType: HabitRecurrenceType.customInterval,
+          intervalDays: 2,
+        );
+        expect(
+          evaluator.isEligibleOn(
+            habit: leapIntervalHabit,
+            pauseHistory: const [],
+            date: const LocalDate(2024, 3, 2),
+            today: leapToday,
+          ),
+          isTrue,
+        );
+
+        // Invalid custom interval safely evaluates to false.
+        final invalidIntervalHabit = _buildHabit(
+          recurrenceType: HabitRecurrenceType.customInterval,
+          intervalDays: 0,
+        );
+        expect(
+          evaluator.isEligibleOn(
+            habit: invalidIntervalHabit,
+            pauseHistory: const [],
+            date: today,
+            today: today,
+          ),
+          isFalse,
+        );
+      },
+    );
   });
 }

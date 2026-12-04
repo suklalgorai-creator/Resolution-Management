@@ -34,6 +34,9 @@ extension HabitRowMapper on HabitRow {
     createdAtUtcMillis: createdAt,
     updatedAtUtcMillis: updatedAt,
     archivedAtUtcMillis: archivedAt,
+    archivedLocalDate: archivedLocalDate == null
+        ? null
+        : LocalDate.parse(archivedLocalDate!),
   );
 }
 
@@ -62,6 +65,7 @@ extension HabitDomainMapper on Habit {
     createdAt: Value(createdAtUtcMillis),
     updatedAt: Value(updatedAtUtcMillis),
     archivedAt: Value(archivedAtUtcMillis),
+    archivedLocalDate: Value(archivedLocalDate?.toIsoString()),
   );
 }
 

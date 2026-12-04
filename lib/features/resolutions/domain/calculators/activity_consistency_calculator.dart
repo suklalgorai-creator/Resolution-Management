@@ -36,9 +36,18 @@ final class ActivityConsistencyCalculator {
       return ConsistencyResult.empty();
     }
 
-    final logsByDate = <LocalDate, ActivityLogSummary>{};
+    final deduplicated = <(LocalDate, int), ActivityLogSummary>{};
     for (final log in activityHistory) {
-      logsByDate[log.localDate] = log;
+      deduplicated[(log.localDate, log.slotIndex)] = log;
+    }
+    final logsByDate = <LocalDate, List<ActivityLogSummary>>{};
+    for (final log in deduplicated.values) {
+      logsByDate
+          .putIfAbsent(log.localDate, () => <ActivityLogSummary>[])
+          .add(log);
+    }
+    for (final list in logsByDate.values) {
+      list.sort((a, b) => a.slotIndex.compareTo(b.slotIndex));
     }
 
     var eligibleCount = 0;
@@ -66,12 +75,7 @@ final class ActivityConsistencyCalculator {
         continue;
       }
 
-      final log = logsByDate[cursor];
-      final isUnresolvedToday =
-          cursor == today &&
-          (log == null ||
-              log.status == DailyTaskStatus.notStarted ||
-              log.status == DailyTaskStatus.inProgress);
+      final dayLogs = logsByDate[cursor] ?? const <ActivityLogSummary>[];
 
       if (schedule.recurrenceType == RecurrenceType.weekly &&
           schedule.weeklyTargetCount != null) {
@@ -81,7 +85,7 @@ final class ActivityConsistencyCalculator {
           () => _WeeklyBucket(weeklyTarget: schedule.weeklyTargetCount!),
         );
         bucket.activeDaysInWeek++;
-        if (log != null) {
+        for (final log in dayLogs) {
           switch (log.status) {
             case DailyTaskStatus.completed:
               bucket.completedInWeek++;
@@ -105,19 +109,26 @@ final class ActivityConsistencyCalculator {
         continue;
       }
 
-      // BR-08: Future/unresolved today never penalizes consistency.
-      if (isUnresolvedToday) {
+      if (dayLogs.isEmpty) {
+        // BR-08: Unresolved today never penalizes consistency.
+        if (cursor < today) {
+          eligibleCount++;
+          missedCount++;
+        }
         cursor = cursor.addDays(1);
         continue;
       }
 
-      eligibleCount++;
-      if (log == null) {
-        // Past scheduled active day with missing completion counts as missed.
-        if (cursor < today) {
-          missedCount++;
+      for (final log in dayLogs) {
+        final isUnresolvedToday =
+            cursor == today &&
+            (log.status == DailyTaskStatus.notStarted ||
+                log.status == DailyTaskStatus.inProgress);
+        if (isUnresolvedToday) {
+          continue;
         }
-      } else {
+
+        eligibleCount++;
         switch (log.status) {
           case DailyTaskStatus.completed:
             completedCount++;
