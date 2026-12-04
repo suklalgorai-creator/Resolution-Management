@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 import 'tables/activity_logs_table.dart';
 import 'tables/daily_tasks_table.dart';
@@ -30,10 +31,17 @@ part 'app_database.g.dart';
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
+  AppDatabase([QueryExecutor? executor])
+    : _onAfterV3ToV4ForTest = null,
+      super(executor ?? _openConnection());
 
-  /// Constructor dedicated to isolated in-memory tests.
-  AppDatabase.forTesting(super.executor);
+  /// Constructor dedicated to isolated in-memory/temp-file tests.
+  AppDatabase.forTesting(
+    super.executor, {
+    @visibleForTesting Future<void> Function()? onAfterV3ToV4ForTest,
+  }) : _onAfterV3ToV4ForTest = onAfterV3ToV4ForTest;
+
+  final Future<void> Function()? _onAfterV3ToV4ForTest;
 
   @override
   int get schemaVersion => 4;
@@ -286,6 +294,7 @@ class AppDatabase extends _$AppDatabase {
       'ALTER TABLE "habits" ADD COLUMN "archived_local_date" TEXT NULL '
       "CHECK (archived_local_date IS NULL OR (archived_local_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND strftime('%Y-%m-%d', archived_local_date) IS archived_local_date));",
     );
+    await _onAfterV3ToV4ForTest?.call();
   }
 
   Future<void> _createV1Indexes() async {
