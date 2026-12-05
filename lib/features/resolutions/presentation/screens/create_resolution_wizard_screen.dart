@@ -8,6 +8,8 @@ import '../../../../core/widgets/ambient_glass_scaffold.dart';
 import '../../../../core/widgets/glass_pill_button.dart';
 import '../../../../core/widgets/liquid_glass_card.dart';
 import '../providers/create_resolution_wizard_controller.dart';
+import '../widgets/wizard_review_steps.dart';
+import '../widgets/wizard_schedule_step.dart';
 import '../widgets/wizard_steps_basic.dart';
 import '../widgets/wizard_steps_plan.dart';
 

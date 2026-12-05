@@ -1,0 +1,299 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resolution Assistant — Schedule Setup</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "on-tertiary-fixed-variant": "#005137",
+            "outline": "#8d909f",
+            "inverse-on-surface": "#2e3037",
+            "secondary-fixed-dim": "#ffafd3",
+            "inverse-surface": "#e2e2eb",
+            "surface-container-highest": "#33343c",
+            "surface-variant": "#33343c",
+            "surface": "#111319",
+            "on-surface": "#e2e2eb",
+            "error-container": "#93000a",
+            "on-tertiary": "#003825",
+            "surface-tint": "#b3c5ff",
+            "on-surface-variant": "#c3c6d6",
+            "primary-fixed": "#dbe1ff",
+            "secondary": "#ffafd3",
+            "on-primary-container": "#002567",
+            "on-tertiary-fixed": "#002114",
+            "secondary-fixed": "#ffd8e7",
+            "outline-variant": "#434653",
+            "on-primary-fixed-variant": "#003fa4",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#00a574",
+            "background": "#111319",
+            "on-secondary": "#620040",
+            "surface-container-lowest": "#0c0e14",
+            "inverse-primary": "#1f57c9",
+            "on-tertiary-container": "#003120",
+            "tertiary": "#45dfa4",
+            "surface-container": "#1d1f26",
+            "on-background": "#e2e2eb",
+            "on-secondary-fixed-variant": "#85145a",
+            "on-primary-fixed": "#001849",
+            "on-secondary-container": "#ff93c8",
+            "on-secondary-fixed": "#3d0026",
+            "primary": "#b3c5ff",
+            "tertiary-fixed-dim": "#45dfa4",
+            "primary-container": "#5e8bff",
+            "tertiary-fixed": "#68fcbf",
+            "error": "#ffb4ab",
+            "on-primary": "#002b75",
+            "surface-container-high": "#282a31",
+            "surface-bright": "#373940",
+            "surface-dim": "#111319",
+            "secondary-container": "#85145a",
+            "surface-container-low": "#191b22",
+            "on-error": "#690005"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "metric-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-[884px] flex flex-col antialiased selection:bg-primary-container/30 selection:text-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Background Glow -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="absolute bottom-12 right-0 w-72 h-72 rounded-full bg-primary/5 blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-xl">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">
+      Resolution Assistant
+    </h1>
+<button class="px-3 py-1.5 -mr-2 rounded-full text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+      Skip
+    </button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 w-full max-w-md mx-auto px-4 pt-20 pb-8 flex flex-col justify-between">
+<div>
+<!-- Step Indicator -->
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-md text-label-md text-primary tracking-wide">Step 5 of 7</span>
+<div aria-label="Step 5 of 7" class="flex items-center gap-1.5">
+<span class="w-4 h-1 rounded-full bg-primary-container"></span>
+<span class="w-4 h-1 rounded-full bg-primary-container"></span>
+<span class="w-4 h-1 rounded-full bg-primary-container"></span>
+<span class="w-4 h-1 rounded-full bg-primary-container"></span>
+<span class="w-6 h-1 rounded-full bg-primary"></span>
+<span class="w-4 h-1 rounded-full bg-surface-container-highest"></span>
+<span class="w-4 h-1 rounded-full bg-surface-container-highest"></span>
+</div>
+</div>
+<!-- Headline & Subtitle -->
+<div class="mb-8">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2">
+          When do you prefer to check in?
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Optional — helps organize your Today view.
+        </p>
+</div>
+<!-- Time-of-Day Cards -->
+<div aria-label="Preferred check-in time" class="flex flex-col gap-3 mb-6" role="radiogroup">
+<!-- Morning -->
+<button aria-checked="false" class="time-card group w-full text-left p-4 rounded-xl bg-surface-container/65 backdrop-blur-md border border-outline-variant/40 hover:border-outline-variant/80 transition-all duration-200 flex items-center justify-between active:scale-[0.99]" data-time="morning" role="radio" type="button">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high/80 border border-outline-variant/30 flex items-center justify-center text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="wb_twilight">
+<span class="material-symbols-outlined">wb_twilight</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Morning</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">6:00 AM – 11:00 AM</div>
+</div>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center transition-all duration-200">
+<span class="material-symbols-outlined text-on-primary-container opacity-0 scale-75 transition-all duration-200" data-icon="check" style="font-size: 16px;">check</span>
+</div>
+</button>
+<!-- Afternoon -->
+<button aria-checked="false" class="time-card group w-full text-left p-4 rounded-xl bg-surface-container/65 backdrop-blur-md border border-outline-variant/40 hover:border-outline-variant/80 transition-all duration-200 flex items-center justify-between active:scale-[0.99]" data-time="afternoon" role="radio" type="button">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high/80 border border-outline-variant/30 flex items-center justify-center text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="wb_sunny">
+<span class="material-symbols-outlined">wb_sunny</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Afternoon</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">12:00 PM – 5:00 PM</div>
+</div>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center transition-all duration-200">
+<span class="material-symbols-outlined text-on-primary-container opacity-0 scale-75 transition-all duration-200" data-icon="check" style="font-size: 16px;">check</span>
+</div>
+</button>
+<!-- Evening (Selected by default) -->
+<button aria-checked="true" class="time-card group w-full text-left p-4 rounded-xl bg-primary-container/15 backdrop-blur-md border border-primary-container transition-all duration-200 flex items-center justify-between active:scale-[0.99]" data-time="evening" role="radio" type="button">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary transition-colors" data-icon="nights_stay">
+<span class="material-symbols-outlined">nights_stay</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Evening</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">6:00 PM – 10:00 PM</div>
+</div>
+</div>
+<div class="radio-indicator w-6 h-6 rounded-full bg-primary-container border border-primary-container flex items-center justify-center transition-all duration-200">
+<span class="material-symbols-outlined text-on-primary-container opacity-100 scale-100 transition-all duration-200" data-icon="check" style="font-size: 16px;">check</span>
+</div>
+</button>
+</div>
+<!-- Toggle Row -->
+<div class="p-4 rounded-xl bg-surface-container/65 backdrop-blur-md border border-outline-variant/30 flex items-center justify-between gap-4">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Show unscheduled tasks anytime</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Keep flexible items visible all day</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none" id="unscheduled-toggle" role="switch" type="button">
+<span class="toggle-thumb pointer-events-none inline-block h-6 w-6 translate-x-5 transform rounded-full bg-on-surface shadow-sm transition duration-200 ease-in-out mt-[1px]"></span>
+</button>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="pt-8 flex flex-col gap-3">
+<button class="w-full py-3.5 px-6 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg font-semibold hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+        Continue
+      </button>
+<button class="w-full py-3 px-6 rounded-xl text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface hover:bg-surface-variant/30 transition-all duration-200 active:scale-[0.98]" type="button">
+        Configure later
+      </button>
+</div>
+</main>
+<script>
+    // Time-of-day card selection
+    const cards = document.querySelectorAll('.time-card');
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((c) => {
+          c.setAttribute('aria-checked', 'false');
+          c.classList.remove('bg-primary-container/15', 'border-primary-container');
+          c.classList.add('bg-surface-container/65', 'border-outline-variant/40');
+
+          const iconBox = c.querySelector('div > div:first-child');
+          iconBox.classList.remove('bg-primary-container/20', 'border-primary-container/40', 'text-primary');
+          iconBox.classList.add('bg-surface-container-high/80', 'border-outline-variant/30', 'text-on-surface-variant');
+
+          const indicator = c.querySelector('.radio-indicator');
+          indicator.classList.remove('bg-primary-container', 'border-primary-container');
+          indicator.classList.add('border-outline-variant');
+
+          const checkIcon = indicator.querySelector('span');
+          checkIcon.classList.remove('opacity-100', 'scale-100');
+          checkIcon.classList.add('opacity-0', 'scale-75');
+        });
+
+        card.setAttribute('aria-checked', 'true');
+        card.classList.remove('bg-surface-container/65', 'border-outline-variant/40');
+        card.classList.add('bg-primary-container/15', 'border-primary-container');
+
+        const iconBox = card.querySelector('div > div:first-child');
+        iconBox.classList.remove('bg-surface-container-high/80', 'border-outline-variant/30', 'text-on-surface-variant');
+        iconBox.classList.add('bg-primary-container/20', 'border-primary-container/40', 'text-primary');
+
+        const indicator = card.querySelector('.radio-indicator');
+        indicator.classList.remove('border-outline-variant');
+        indicator.classList.add('bg-primary-container', 'border-primary-container');
+
+        const checkIcon = indicator.querySelector('span');
+        checkIcon.classList.remove('opacity-0', 'scale-75');
+        checkIcon.classList.add('opacity-100', 'scale-100');
+      });
+    });
+
+    // Toggle switch
+    const toggleBtn = document.getElementById('unscheduled-toggle');
+    const toggleThumb = toggleBtn.querySelector('.toggle-thumb');
+    toggleBtn.addEventListener('click', () => {
+      const isChecked = toggleBtn.getAttribute('aria-checked') === 'true';
+      toggleBtn.setAttribute('aria-checked', String(!isChecked));
+      if (isChecked) {
+        toggleBtn.classList.remove('bg-primary-container');
+        toggleBtn.classList.add('bg-surface-container-highest');
+        toggleThumb.classList.remove('translate-x-5');
+        toggleThumb.classList.add('translate-x-0.5');
+      } else {
+        toggleBtn.classList.remove('bg-surface-container-highest');
+        toggleBtn.classList.add('bg-primary-container');
+        toggleThumb.classList.remove('translate-x-0.5');
+        toggleThumb.classList.add('translate-x-5');
+      }
+    });
+  </script>
+</body></html>

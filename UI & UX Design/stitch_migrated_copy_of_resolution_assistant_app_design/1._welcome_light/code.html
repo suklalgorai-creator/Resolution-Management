@@ -1,0 +1,227 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resolution Assistant - Welcome</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "outline-variant": "#c3c6d7",
+          "primary": "#004ac6",
+          "surface-container-low": "#f2f4f9",
+          "on-secondary-fixed": "#40000e",
+          "error": "#ba1a1a",
+          "secondary-fixed": "#ffdadb",
+          "inverse-primary": "#b4c5ff",
+          "tertiary-container": "#007f2f",
+          "surface-container": "#eceef3",
+          "on-error": "#ffffff",
+          "secondary": "#b90039",
+          "inverse-on-surface": "#eff1f6",
+          "surface": "#f7f9fe",
+          "on-primary": "#ffffff",
+          "on-secondary-container": "#fffbff",
+          "on-surface-variant": "#434655",
+          "on-surface": "#181c20",
+          "on-secondary-fixed-variant": "#91002b",
+          "on-primary-fixed": "#00174b",
+          "system-blue": "#007AFF",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "primary-fixed": "#dbe1ff",
+          "surface-dim": "#d8dadf",
+          "system-red": "#FF3B30",
+          "surface-container-highest": "#e0e2e7",
+          "secondary-fixed-dim": "#ffb2b7",
+          "on-tertiary-container": "#c7ffc5",
+          "surface-tint": "#0053db",
+          "primary-fixed-dim": "#b4c5ff",
+          "on-background": "#181c20",
+          "secondary-container": "#e21d4d",
+          "on-secondary": "#ffffff",
+          "on-tertiary-fixed": "#002107",
+          "inverse-surface": "#2d3135",
+          "background": "#f7f9fe",
+          "system-pink": "#FF375F",
+          "tertiary-fixed": "#72fe88",
+          "surface-container-high": "#e6e8ed",
+          "on-primary-fixed-variant": "#003ea8",
+          "tertiary-fixed-dim": "#53e16f",
+          "surface-container-lowest": "#ffffff",
+          "tertiary": "#006323",
+          "system-green": "#34C759",
+          "on-tertiary-fixed-variant": "#00531c",
+          "system-orange": "#FF9500",
+          "surface-variant": "#e0e2e7",
+          "on-primary-container": "#eeefff",
+          "surface-bright": "#f7f9fe",
+          "primary-container": "#2563eb",
+          "outline": "#737686"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2rem",
+          "space-sm": "0.5rem",
+          "margin": "1rem",
+          "space-lg": "1.5rem",
+          "gutter": "0.75rem"
+        },
+        "fontFamily": {
+          "display-lg": ["Inter"],
+          "metric-lg": ["Inter"],
+          "display-lg-mobile": ["Inter"],
+          "label-sm": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "headline-md": ["Inter"],
+          "label-md": ["Inter"],
+          "body-sm": ["Inter"]
+        },
+        "fontSize": {
+          "display-lg": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+          "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+          "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "label-sm": ["11px", { "lineHeight": "13px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+          "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+          "body-lg": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+          "headline-sm": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "body-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "25px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style data-stitch-css-vh="1b6eda82d3546f80===
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.36) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06), 0 0 24px -6px rgba(249, 115, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      position: relative;
+    }
+    .glass-panel::before {
+      content: &#34;&#34;;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.45), rgba(124, 58, 237, 0.32), rgba(13, 148, 136, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.36) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06), 0 0 24px -6px rgba(249, 115, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      position: relative;
+    }
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.45), rgba(124, 58, 237, 0.32), rgba(13, 148, 136, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F6F4] text-on-surface min-h-[884px] flex flex-col justify-between relative overflow-x-hidden selection:bg-[#F97316]/25 selection:text-[#1A0900]" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Aurora Liquid Glass Glow -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-24 -left-12 w-80 h-80 rounded-full bg-[#F97316]/16 blur-3xl"></div>
+<div class="absolute top-1/3 -right-16 w-72 h-72 rounded-full bg-[#7C3AED]/14 blur-3xl"></div>
+<div class="absolute bottom-12 left-1/3 w-72 h-72 rounded-full bg-[#0D9488]/14 blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-white/45 backdrop-blur-2xl border-b border-black/[0.06]">
+<button aria-label="Back" class="w-10 h-10 flex items-center justify-center rounded-full text-[#C2410C] hover:bg-black/[0.05] active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Resolution Assistant</h1>
+<button class="px-3 py-1.5 rounded-full text-[#7C3AED] font-label-lg text-label-lg hover:bg-black/[0.05] active:scale-95 transition-all duration-200" type="button">Skip</button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 flex flex-col justify-center items-center px-4 pt-20 pb-8 w-full max-w-md mx-auto">
+<!-- iOS Liquid Glass Grouped Inset Card -->
+<section class="glass-panel w-full rounded-2xl p-6 flex flex-col items-center text-center">
+<!-- Calm Brand Mark / Emblem -->
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#F97316]/18 via-[#7C3AED]/14 to-[#0D9488]/15 border border-[#F97316]/35 flex items-center justify-center mb-6 relative">
+<div class="absolute inset-1.5 rounded-full border border-[#7C3AED]/25"></div>
+<span class="material-symbols-outlined text-[#C2410C] text-4xl" data-icon="spa" style="font-variation-settings: &#39;FILL&#39; 1;">spa</span>
+</div>
+<!-- Headline -->
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-3">Resolution Assistant</h2>
+<!-- Core Philosophy Tagline -->
+<p class="font-headline-sm text-headline-sm text-[#C2410C] mb-4">
+        Attempt over expectations. Consistency over perfection.
+      </p>
+<!-- Brief Welcoming Subtitle -->
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-xs">
+        Your personal accountability companion for long-term goals and everyday habits.
+      </p>
+<!-- Subtle Pillar Indicators -->
+<div class="w-full grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-black/[0.08]">
+<div class="flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[#047857] text-xl" data-icon="check_circle">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Daily Habits</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[#7C3AED] text-xl" data-icon="track_changes">track_changes</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Long-Term</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[#115E59] text-xl" data-icon="lock">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Local First</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Area -->
+<footer class="relative z-10 w-full max-w-md mx-auto px-4 pb-8 pt-2 flex flex-col items-center gap-4">
+<button class="w-full h-14 rounded-2xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] text-[#1A0900] font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 hover:brightness-105 transition-all duration-200 active:scale-[0.98] shadow-lg shadow-[#F97316]/25" type="button">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="py-2 px-4 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-[#7C3AED] transition-colors duration-200" type="button">
+      Already set up? <span class="text-[#7C3AED] font-medium">Restore local backup</span>
+</button>
+</footer>
+</body></html>

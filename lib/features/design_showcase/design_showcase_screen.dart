@@ -85,7 +85,7 @@ class _ThemeHeaderBanner extends ConsumerWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(
             'Selective header blur • High-contrast frosted cards • '
-            'Blue, Pink & Orange accents',
+            'Blue, Violet, Pink & Orange accents',
             style: textTheme.bodyMedium?.copyWith(color: glass.textSecondary),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -136,21 +136,17 @@ class _AccentPaletteCard extends StatelessWidget {
         children: [
           Text('Brand Accents', style: textTheme.titleLarge),
           const SizedBox(height: AppSpacing.sm),
-          Row(
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
             children: [
-              Expanded(
-                child: _ColorSwatchTile(label: 'Blue', color: glass.accentBlue),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: _ColorSwatchTile(label: 'Pink', color: glass.accentPink),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: _ColorSwatchTile(
-                  label: 'Orange',
-                  color: glass.accentOrange,
-                ),
+              _ColorSwatchTile(label: 'Blue', color: glass.accentBlue),
+              _ColorSwatchTile(label: 'Violet', color: glass.accentViolet),
+              _ColorSwatchTile(label: 'Pink', color: glass.accentPink),
+              _ColorSwatchTile(label: 'Orange', color: glass.accentOrange),
+              _ColorSwatchTile(
+                label: 'Emerald',
+                color: glass.completedTone.foreground,
               ),
             ],
           ),

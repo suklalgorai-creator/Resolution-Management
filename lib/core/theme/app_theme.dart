@@ -28,7 +28,7 @@ abstract final class AppTheme {
       brightness: brightness,
       primary: glass.accentBlue,
       onPrimary: Colors.white,
-      secondary: glass.accentPink,
+      secondary: glass.accentViolet,
       onSecondary: Colors.white,
       tertiary: glass.accentOrange,
       onTertiary: Colors.white,
@@ -48,12 +48,36 @@ abstract final class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: glass.canvasColor,
       textTheme: textTheme,
+      dividerTheme: DividerThemeData(
+        color: glass.headerBorderColor,
+        thickness: 1,
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: glass.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         titleTextStyle: textTheme.titleLarge,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: glass.surfaceElevated,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadii.lg),
+          ),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: glass.surfaceElevated,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          side: BorderSide(
+            color: glass.headerBorderColor,
+            width: AppSizes.glassBorderWidth,
+          ),
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(

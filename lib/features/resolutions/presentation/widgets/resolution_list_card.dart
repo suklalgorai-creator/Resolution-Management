@@ -130,6 +130,28 @@ class ResolutionListCard extends StatelessWidget {
               gradientColors: [glass.accentPink, glass.accentOrange],
             ),
           ],
+          const SizedBox(height: AppSpacing.sm),
+          Container(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(
+                  color: glass.headerBorderColor,
+                  width: AppSizes.glassBorderWidth,
+                ),
+              ),
+            ),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                'Details & Milestones →',
+                textAlign: TextAlign.end,
+                style: textTheme.labelMedium?.copyWith(
+                  color: glass.accentViolet,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

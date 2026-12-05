@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_mode_provider.dart';
+import '../features/notifications/application/notification_providers.dart';
 import 'router/app_router.dart';
 import 'sync/app_sync_controller.dart';
 
@@ -28,6 +29,9 @@ class _ResolutionAssistantAppState
       if (mounted) {
         unawaited(
           ref.read(appSyncControllerProvider.notifier).triggerStartupSync(),
+        );
+        unawaited(
+          ref.read(notificationInitializerProvider).initializeIfNeeded(),
         );
       }
     });

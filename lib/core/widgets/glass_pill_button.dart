@@ -5,7 +5,8 @@ import '../theme/liquid_glass_theme.dart';
 
 enum GlassButtonVariant { primary, secondary, destructive }
 
-/// Accessible pill action button meeting Android `48×48 dp` minimum touch targets.
+/// Accessible pill action button meeting Android `48×48 dp` minimum touch
+/// targets with explicit primary, secondary, destructive, and disabled states.
 class GlassPillButton extends StatelessWidget {
   const GlassPillButton({
     super.key,
@@ -24,6 +25,7 @@ class GlassPillButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final glass = context.glass;
     final textTheme = Theme.of(context).textTheme;
+    final isEnabled = onPressed != null;
 
     final BoxDecoration decoration;
     final Color foreground;
@@ -32,31 +34,46 @@ class GlassPillButton extends StatelessWidget {
       case GlassButtonVariant.primary:
         decoration = BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadii.pill),
-          gradient: const LinearGradient(
-            colors: [AppColors.accentBlue, AppColors.accentPink],
-          ),
+          color: isEnabled ? null : glass.trackBackground,
+          gradient: isEnabled
+              ? LinearGradient(
+                  colors: [AppColors.accentBlue, glass.accentViolet],
+                )
+              : null,
+          border: isEnabled
+              ? null
+              : Border.all(
+                  color: glass.headerBorderColor,
+                  width: AppSizes.glassBorderWidth,
+                ),
         );
-        foreground = Colors.white;
+        foreground = isEnabled ? Colors.white : glass.textMuted;
       case GlassButtonVariant.secondary:
         decoration = BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadii.pill),
-          color: glass.cardFillStart,
+          color: isEnabled ? glass.cardFillStart : glass.trackBackground,
           border: Border.all(
             color: glass.headerBorderColor,
             width: AppSizes.glassBorderWidth,
           ),
         );
-        foreground = glass.textPrimary;
+        foreground = isEnabled ? glass.textPrimary : glass.textMuted;
       case GlassButtonVariant.destructive:
         decoration = BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadii.pill),
-          color: glass.notAchievedTone.background,
+          color: isEnabled
+              ? glass.notAchievedTone.background
+              : glass.trackBackground,
           border: Border.all(
-            color: glass.notAchievedTone.border,
+            color: isEnabled
+                ? glass.notAchievedTone.border
+                : glass.headerBorderColor,
             width: AppSizes.glassBorderWidth,
           ),
         );
-        foreground = glass.notAchievedTone.foreground;
+        foreground = isEnabled
+            ? glass.notAchievedTone.foreground
+            : glass.textMuted;
     }
 
     return ConstrainedBox(
@@ -64,35 +81,42 @@ class GlassPillButton extends StatelessWidget {
         minHeight: AppSizes.minTouchTarget,
         minWidth: AppSizes.minTouchTarget,
       ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadii.pill),
-        child: Ink(
-          decoration: decoration,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(AppRadii.pill),
-            onTap: onPressed,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: AppSpacing.sm,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 18, color: foreground),
-                    const SizedBox(width: AppSpacing.xs),
-                  ],
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: textTheme.labelLarge?.copyWith(color: foreground),
-                      overflow: TextOverflow.ellipsis,
+      child: Semantics(
+        button: true,
+        enabled: isEnabled,
+        label: label,
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+          child: Ink(
+            decoration: decoration,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppRadii.pill),
+              onTap: onPressed,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, size: 18, color: foreground),
+                      const SizedBox(width: AppSpacing.xs),
+                    ],
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: textTheme.labelLarge?.copyWith(
+                          color: foreground,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

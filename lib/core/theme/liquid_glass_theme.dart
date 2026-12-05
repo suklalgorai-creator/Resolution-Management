@@ -45,6 +45,7 @@ class LiquidGlassThemeExtension
     required this.textSecondary,
     required this.textMuted,
     required this.accentBlue,
+    required this.accentViolet,
     required this.accentPink,
     required this.accentOrange,
     required this.trackBackground,
@@ -72,6 +73,7 @@ class LiquidGlassThemeExtension
   final Color textSecondary;
   final Color textMuted;
   final Color accentBlue;
+  final Color accentViolet;
   final Color accentPink;
   final Color accentOrange;
   final Color trackBackground;
@@ -89,19 +91,20 @@ class LiquidGlassThemeExtension
     ambientPinkGlow: Color(0x14EC4899),
     ambientOrangeGlow: Color(0x14F97316),
     headerGlassFill: AppColors.lightHeaderGlassFill,
-    headerBorderColor: Color(0x1A0F172A),
+    headerBorderColor: AppColors.lightDivider,
     cardFillStart: AppColors.lightGlassFillStart,
     cardFillEnd: AppColors.lightGlassFillEnd,
-    cardBorderStart: Color(0x453B82F6),
-    cardBorderMid: Color(0x36EC4899),
-    cardBorderEnd: Color(0x45F97316),
+    cardBorderStart: Color(0x472563EB),
+    cardBorderMid: Color(0x477C3AED),
+    cardBorderEnd: Color(0x6BF97316),
     textPrimary: AppColors.lightTextPrimary,
     textSecondary: AppColors.lightTextSecondary,
     textMuted: AppColors.lightTextMuted,
-    accentBlue: AppColors.accentBlueDeep,
+    accentBlue: AppColors.accentBlueLight,
+    accentViolet: AppColors.accentViolet,
     accentPink: AppColors.accentPinkDeep,
     accentOrange: AppColors.accentOrangeDeep,
-    trackBackground: Color(0x1A0F172A),
+    trackBackground: Color(0x170F172A),
     activeTone: StatusTone(
       foreground: AppColors.accentBlueDeep,
       background: Color(0x1F3B82F6),
@@ -114,8 +117,8 @@ class LiquidGlassThemeExtension
     ),
     completedTone: StatusTone(
       foreground: AppColors.emeraldDeep,
-      background: Color(0x1F10B981),
-      border: Color(0x4D10B981),
+      background: Color(0x1F047857),
+      border: Color(0x4D047857),
     ),
     notAchievedTone: StatusTone(
       foreground: AppColors.accentPinkDeep,
@@ -137,20 +140,21 @@ class LiquidGlassThemeExtension
   static const LiquidGlassThemeExtension dark = LiquidGlassThemeExtension(
     canvasColor: AppColors.darkCanvas,
     surfaceElevated: AppColors.darkSurfaceElevated,
-    ambientBlueGlow: Color(0x423B82F6),
-    ambientPinkGlow: Color(0x38EC4899),
-    ambientOrangeGlow: Color(0x36F97316),
+    ambientBlueGlow: Color(0x3D3B82F6),
+    ambientPinkGlow: Color(0x30EC4899),
+    ambientOrangeGlow: Color(0x38F97316),
     headerGlassFill: AppColors.darkHeaderGlassFill,
-    headerBorderColor: Color(0x24FFFFFF),
+    headerBorderColor: AppColors.darkDivider,
     cardFillStart: AppColors.darkGlassFillStart,
     cardFillEnd: AppColors.darkGlassFillEnd,
-    cardBorderStart: Color(0x6660A5FA),
-    cardBorderMid: Color(0x52F472B6),
-    cardBorderEnd: Color(0x66FB923C),
+    cardBorderStart: Color(0x4D60A5FA),
+    cardBorderMid: Color(0x4DA78BFA),
+    cardBorderEnd: Color(0x73FB923C),
     textPrimary: AppColors.darkTextPrimary,
     textSecondary: AppColors.darkTextSecondary,
     textMuted: AppColors.darkTextMuted,
     accentBlue: AppColors.accentBlueBright,
+    accentViolet: AppColors.accentVioletBright,
     accentPink: AppColors.accentPinkBright,
     accentOrange: AppColors.accentOrangeBright,
     trackBackground: Color(0x24FFFFFF),
@@ -160,13 +164,13 @@ class LiquidGlassThemeExtension
       border: Color(0x6660A5FA),
     ),
     pausedTone: StatusTone(
-      foreground: Color(0xFFFBBF24),
+      foreground: AppColors.amberBright,
       background: Color(0x29F59E0B),
       border: Color(0x66FBBF24),
     ),
     completedTone: StatusTone(
-      foreground: Color(0xFF34D399),
-      background: Color(0x2910B981),
+      foreground: AppColors.emerald,
+      background: Color(0x2934D399),
       border: Color(0x6634D399),
     ),
     notAchievedTone: StatusTone(
@@ -204,6 +208,7 @@ class LiquidGlassThemeExtension
     Color? textSecondary,
     Color? textMuted,
     Color? accentBlue,
+    Color? accentViolet,
     Color? accentPink,
     Color? accentOrange,
     Color? trackBackground,
@@ -231,6 +236,7 @@ class LiquidGlassThemeExtension
       textSecondary: textSecondary ?? this.textSecondary,
       textMuted: textMuted ?? this.textMuted,
       accentBlue: accentBlue ?? this.accentBlue,
+      accentViolet: accentViolet ?? this.accentViolet,
       accentPink: accentPink ?? this.accentPink,
       accentOrange: accentOrange ?? this.accentOrange,
       trackBackground: trackBackground ?? this.trackBackground,
@@ -284,6 +290,8 @@ class LiquidGlassThemeExtension
           Color.lerp(textSecondary, other.textSecondary, t) ?? textSecondary,
       textMuted: Color.lerp(textMuted, other.textMuted, t) ?? textMuted,
       accentBlue: Color.lerp(accentBlue, other.accentBlue, t) ?? accentBlue,
+      accentViolet:
+          Color.lerp(accentViolet, other.accentViolet, t) ?? accentViolet,
       accentPink: Color.lerp(accentPink, other.accentPink, t) ?? accentPink,
       accentOrange:
           Color.lerp(accentOrange, other.accentOrange, t) ?? accentOrange,

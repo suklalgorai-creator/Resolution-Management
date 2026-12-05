@@ -1,0 +1,236 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resolution Assistant - Add a Supportive Habit</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "on-tertiary-fixed-variant": "#005137",
+            "outline": "#8d909f",
+            "inverse-on-surface": "#2e3037",
+            "secondary-fixed-dim": "#ffafd3",
+            "inverse-surface": "#e2e2eb",
+            "surface-container-highest": "#33343c",
+            "surface-variant": "#33343c",
+            "surface": "#111319",
+            "on-surface": "#e2e2eb",
+            "error-container": "#93000a",
+            "on-tertiary": "#003825",
+            "surface-tint": "#b3c5ff",
+            "on-surface-variant": "#c3c6d6",
+            "primary-fixed": "#dbe1ff",
+            "secondary": "#ffafd3",
+            "on-primary-container": "#002567",
+            "on-tertiary-fixed": "#002114",
+            "secondary-fixed": "#ffd8e7",
+            "outline-variant": "#434653",
+            "on-primary-fixed-variant": "#003fa4",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#00a574",
+            "background": "#111319",
+            "on-secondary": "#620040",
+            "surface-container-lowest": "#0c0e14",
+            "inverse-primary": "#1f57c9",
+            "on-tertiary-container": "#003120",
+            "tertiary": "#45dfa4",
+            "surface-container": "#1d1f26",
+            "on-background": "#e2e2eb",
+            "on-secondary-fixed-variant": "#85145a",
+            "on-primary-fixed": "#001849",
+            "on-secondary-container": "#ff93c8",
+            "on-secondary-fixed": "#3d0026",
+            "primary": "#b3c5ff",
+            "tertiary-fixed-dim": "#45dfa4",
+            "primary-container": "#5e8bff",
+            "tertiary-fixed": "#68fcbf",
+            "error": "#ffb4ab",
+            "on-primary": "#002b75",
+            "surface-container-high": "#282a31",
+            "surface-bright": "#373940",
+            "surface-dim": "#111319",
+            "secondary-container": "#85145a",
+            "surface-container-low": "#191b22",
+            "on-error": "#690005"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "metric-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-[884px] flex flex-col relative overflow-x-hidden selection:bg-primary-container/30 selection:text-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Background Glow -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-tertiary/5 blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-xl">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 active:scale-95 transition-all duration-200" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight">Resolution Assistant</h1>
+<button class="px-2 py-1.5 rounded-lg text-primary dark:text-primary font-label-lg text-label-lg hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 active:scale-95 transition-all duration-200" type="button">Skip</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex-1 flex flex-col justify-between w-full max-w-md mx-auto px-4 pt-20 pb-8">
+<div class="space-y-6">
+<!-- Step Indicator (4 of 7) -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary">Step 4 of 7</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Habit Setup</span>
+</div>
+<div class="grid grid-cols-7 gap-1.5 h-1.5 w-full">
+<div class="rounded-full bg-primary-container"></div>
+<div class="rounded-full bg-primary-container"></div>
+<div class="rounded-full bg-primary-container"></div>
+<div class="rounded-full bg-primary-container"></div>
+<div class="rounded-full bg-surface-container-high"></div>
+<div class="rounded-full bg-surface-container-high"></div>
+<div class="rounded-full bg-surface-container-high"></div>
+</div>
+</div>
+<!-- Headline & Subtitle -->
+<div class="space-y-2 pt-1">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">Add a supportive habit</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Small daily or weekly actions build lasting momentum.</p>
+</div>
+<!-- Frosted Glass Form Card -->
+<form class="bg-surface-container/65 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-5 space-y-5 shadow-lg shadow-surface-container-lowest/50" id="habit-form">
+<!-- Habit Name Input -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="habit-name">Habit Name</label>
+<input class="w-full bg-surface-container-lowest/80 border border-outline-variant/40 rounded-xl px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/25 transition-all duration-200" id="habit-name" placeholder="e.g. 20 minutes of reading" type="text">
+</div>
+<!-- Frequency Segmented Control -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Frequency</span>
+<span class="font-label-sm text-label-sm text-primary" id="frequency-hint">Every day</span>
+</div>
+<div aria-label="Frequency" class="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl" role="radiogroup">
+<button class="freq-btn py-2 px-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-fixed transition-all duration-200 active:scale-95" data-freq="Daily" data-hint="Every day" type="button">
+              Daily
+            </button>
+<button class="freq-btn py-2 px-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-freq="Specific Days" data-hint="Choose days" type="button">
+              Specific Days
+            </button>
+<button class="freq-btn py-2 px-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-freq="Weekly Target" data-hint="Times per week" type="button">
+              Weekly Target
+            </button>
+</div>
+</div>
+<!-- Optional Link to Resolution Dropdown -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="resolution-select">Link to Resolution</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Optional</span>
+</div>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest/80 border border-outline-variant/40 rounded-xl pl-4 pr-10 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/25 transition-all duration-200" id="resolution-select">
+<option class="bg-surface-container text-on-surface-variant" value>Select a resolution...</option>
+<option class="bg-surface-container text-on-surface" value="read-more">Read 12 books this year</option>
+<option class="bg-surface-container text-on-surface" value="mindfulness">Build a calm morning routine</option>
+<option class="bg-surface-container text-on-surface" value="fitness">Improve cardiovascular endurance</option>
+</select>
+<span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant flex items-center" data-icon="expand_more">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</div>
+</div>
+</form>
+</div>
+<!-- Bottom Actions -->
+<div class="pt-8 space-y-3">
+<button class="w-full py-3.5 px-6 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all duration-200" form="habit-form" type="submit">
+<span>Save &amp; Continue</span>
+<span class="material-symbols-outlined text-on-primary-fixed" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full py-3 px-6 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50 font-label-lg text-label-lg active:scale-95 transition-all duration-200" type="button">
+        Skip for now
+      </button>
+</div>
+</main>
+<script>
+    const freqButtons = document.querySelectorAll('.freq-btn');
+    const freqHint = document.getElementById('frequency-hint');
+
+    freqButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        freqButtons.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-fixed');
+          b.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-fixed');
+        btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+        freqHint.textContent = btn.dataset.hint;
+      });
+    });
+
+    document.getElementById('habit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body></html>

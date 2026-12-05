@@ -1,0 +1,330 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resolution Assistant - Personalize your space</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c3c6d7",
+            "primary": "#004ac6",
+            "surface-container-low": "#f2f4f9",
+            "on-secondary-fixed": "#40000e",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdadb",
+            "inverse-primary": "#b4c5ff",
+            "tertiary-container": "#007f2f",
+            "surface-container": "#eceef3",
+            "on-error": "#ffffff",
+            "secondary": "#b90039",
+            "inverse-on-surface": "#eff1f6",
+            "surface": "#f7f9fe",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#fffbff",
+            "on-surface-variant": "#434655",
+            "on-surface": "#181c20",
+            "on-secondary-fixed-variant": "#91002b",
+            "on-primary-fixed": "#00174b",
+            "system-blue": "#007AFF",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "surface-dim": "#d8dadf",
+            "system-red": "#FF3B30",
+            "surface-container-highest": "#e0e2e7",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-tertiary-container": "#c7ffc5",
+            "surface-tint": "#0053db",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-background": "#181c20",
+            "secondary-container": "#e21d4d",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#002107",
+            "inverse-surface": "#2d3135",
+            "background": "#f7f9fe",
+            "system-pink": "#FF375F",
+            "tertiary-fixed": "#72fe88",
+            "surface-container-high": "#e6e8ed",
+            "on-primary-fixed-variant": "#003ea8",
+            "tertiary-fixed-dim": "#53e16f",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#006323",
+            "system-green": "#34C759",
+            "on-tertiary-fixed-variant": "#00531c",
+            "system-orange": "#FF9500",
+            "surface-variant": "#e0e2e7",
+            "on-primary-container": "#eeefff",
+            "surface-bright": "#f7f9fe",
+            "primary-container": "#2563eb",
+            "outline": "#737686"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Inter"],
+            "metric-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "13px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-sm": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "25px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-surface {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.36) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06), 0 0 24px -6px rgba(249, 115, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      position: relative;
+    }
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.45), rgba(124, 58, 237, 0.32), rgba(13, 148, 136, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+<style data-stitch-css-vh="1955564b910417d2===
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F6F4] text-on-surface min-h-[884px] flex flex-col antialiased selection:bg-[#F97316]/25 selection:text-[#1A0900]" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Background Glow -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 left-1/4 w-[340px] h-[340px] rounded-full bg-[#F97316]/16 blur-[100px]"></div>
+<div class="absolute top-1/3 -right-24 w-[280px] h-[280px] rounded-full bg-[#7C3AED]/14 blur-[90px]"></div>
+<div class="absolute bottom-12 -left-16 w-[240px] h-[240px] rounded-full bg-[#0D9488]/14 blur-[90px]"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-white/45 backdrop-blur-2xl border-b border-black/[0.06]">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-[#C2410C] hover:bg-black/[0.05] active:scale-95 transition-all duration-200" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-headline-sm font-headline-sm text-on-surface">Resolution Assistant</span>
+</div>
+<button class="px-3 py-1.5 -mr-1 rounded-full text-[#7C3AED] font-label-lg text-label-lg hover:bg-black/[0.05] active:scale-95 transition-all duration-200" type="button">
+      Skip
+    </button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 w-full max-w-md mx-auto px-4 pt-20 pb-32 flex flex-col gap-space-lg">
+<!-- Step Indicator -->
+<div class="flex items-center justify-between gap-3">
+<div class="flex-1 h-1.5 rounded-full bg-black/[0.08] overflow-hidden">
+<div class="h-full w-[28.5%] rounded-full bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#7C3AED] transition-all duration-300"></div>
+</div>
+<span class="font-label-md text-label-md text-[#C2410C] shrink-0">2 of 7</span>
+</div>
+<!-- Header Section -->
+<section class="flex flex-col gap-space-xs">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+        Personalize your space
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        You can adjust these anytime in Profile.
+      </p>
+</section>
+<!-- Section 1: Focus Areas -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">What are you focusing on?</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multi-select</span>
+</div>
+<div class="flex flex-wrap gap-2.5" id="focus-chips">
+<!-- Active Orange Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-[#C2410C]/45 bg-[#F97316]/14 text-[#C2410C] font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-all duration-200" data-selected="true" data-theme="orange" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#C2410C]"></span>
+<span>Health &amp; Energy</span>
+</button>
+<!-- Active Teal Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-[#115E59]/45 bg-[#0D9488]/12 text-[#115E59] font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-all duration-200" data-selected="true" data-theme="teal" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-[#115E59]"></span>
+<span>Deep Work</span>
+</button>
+<!-- Inactive Violet Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-black/[0.08] bg-white/55 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-white/80 hover:text-on-surface active:scale-95 transition-all duration-200 shadow-sm shadow-black/[0.02]" data-selected="false" data-theme="violet" type="button">
+<span>Learning</span>
+</button>
+<!-- Inactive Green Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-black/[0.08] bg-white/55 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-white/80 hover:text-on-surface active:scale-95 transition-all duration-200 shadow-sm shadow-black/[0.02]" data-selected="false" data-theme="green" type="button">
+<span>Mindfulness</span>
+</button>
+<!-- Inactive Violet Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-black/[0.08] bg-white/55 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-white/80 hover:text-on-surface active:scale-95 transition-all duration-200 shadow-sm shadow-black/[0.02]" data-selected="false" data-theme="violet" type="button">
+<span>Creativity</span>
+</button>
+<!-- Inactive Teal Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-black/[0.08] bg-white/55 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-white/80 hover:text-on-surface active:scale-95 transition-all duration-200 shadow-sm shadow-black/[0.02]" data-selected="false" data-theme="teal" type="button">
+<span>Personal Finance</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Assistant Tone -->
+<section class="flex flex-col gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Assistant Tone</h2>
+<div class="flex flex-col gap-3" id="tone-cards">
+<!-- Selected Card: Gentle & Encouraging -->
+<button class="tone-card glass-panel w-full text-left p-4 rounded-xl flex items-start justify-between gap-3 active:scale-[0.99] transition-all duration-200" data-selected="true" data-tone="gentle" type="button">
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Gentle &amp; Encouraging</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Warm, supportive check-ins that celebrate small wins and ease you back on track.</span>
+</div>
+<div class="tone-indicator w-5 h-5 mt-0.5 rounded-full border-2 border-[#EA580C] bg-gradient-to-r from-[#FB923C] to-[#EA580C] flex items-center justify-center shrink-0">
+<div class="w-2 h-2 rounded-full bg-[#1A0900]"></div>
+</div>
+</button>
+<!-- Unselected Card: Direct & Structured -->
+<button class="tone-card glass-surface w-full text-left p-4 rounded-xl border border-black/[0.08] bg-white/50 hover:bg-white/75 flex items-start justify-between gap-3 active:scale-[0.99] transition-all duration-200 shadow-sm shadow-black/[0.02]" data-selected="false" data-tone="direct" type="button">
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Direct &amp; Structured</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Crisp, objective prompts focused on metrics, streaks, and daily execution.</span>
+</div>
+<div class="tone-indicator w-5 h-5 mt-0.5 rounded-full border-2 border-outline-variant flex items-center justify-center shrink-0">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Sticky Action -->
+<div class="fixed bottom-0 left-0 w-full z-40 px-4 pb-6 pt-4 bg-gradient-to-t from-[#F8F6F4] via-[#F8F6F4]/90 to-transparent">
+<div class="max-w-md mx-auto">
+<button class="w-full h-12 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] text-[#1A0900] font-label-lg text-label-lg font-semibold shadow-lg shadow-[#F97316]/25 hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center justify-center" type="button">
+        Continue
+      </button>
+</div>
+</div>
+<script>
+    const themeClasses = {
+      green: ['border-[#047857]/45', 'bg-[#059669]/12', 'text-[#047857]', 'bg-[#047857]'],
+      teal: ['border-[#115E59]/45', 'bg-[#0D9488]/12', 'text-[#115E59]', 'bg-[#115E59]'],
+      violet: ['border-[#7C3AED]/45', 'bg-[#7C3AED]/12', 'text-[#7C3AED]', 'bg-[#7C3AED]'],
+      orange: ['border-[#C2410C]/45', 'bg-[#F97316]/14', 'text-[#C2410C]', 'bg-[#C2410C]']
+    };
+
+    // Multi-select chips interaction
+    document.querySelectorAll('.focus-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const isSelected = chip.getAttribute('data-selected') === 'true';
+        const theme = chip.getAttribute('data-theme') || 'orange';
+        const nextState = !isSelected;
+        chip.setAttribute('data-selected', String(nextState));
+
+        Object.values(themeClasses).forEach(clsList => {
+          chip.classList.remove(clsList[0], clsList[1], clsList[2]);
+        });
+        chip.classList.remove(
+          'border-black/[0.08]', 'bg-white/55', 'text-on-surface-variant',
+          'hover:bg-white/80', 'hover:text-on-surface', 'shadow-sm', 'shadow-black/[0.02]'
+        );
+
+        const existingDot = chip.querySelector('span.rounded-full');
+        if (existingDot) existingDot.remove();
+
+        if (nextState) {
+          const cls = themeClasses[theme];
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full ' + cls[3];
+          chip.prepend(dot);
+          chip.classList.add(cls[0], cls[1], cls[2]);
+        } else {
+          chip.classList.add(
+            'border-black/[0.08]', 'bg-white/55', 'text-on-surface-variant',
+            'hover:bg-white/80', 'hover:text-on-surface', 'shadow-sm', 'shadow-black/[0.02]'
+          );
+        }
+      });
+    });
+
+    // Single-select tone cards interaction
+    const toneCards = document.querySelectorAll('.tone-card');
+    toneCards.forEach(card => {
+      card.addEventListener('click', () => {
+        toneCards.forEach(c => {
+          c.setAttribute('data-selected', 'false');
+          c.classList.remove('glass-panel');
+          c.classList.add('glass-surface', 'border', 'border-black/[0.08]', 'bg-white/50', 'hover:bg-white/75', 'shadow-sm', 'shadow-black/[0.02]');
+
+          const indicator = c.querySelector('.tone-indicator');
+          indicator.classList.remove('border-[#EA580C]', 'bg-gradient-to-r', 'from-[#FB923C]', 'to-[#EA580C]');
+          indicator.classList.add('border-outline-variant');
+          indicator.firstElementChild.classList.remove('bg-[#1A0900]');
+          indicator.firstElementChild.classList.add('bg-transparent');
+        });
+
+        card.setAttribute('data-selected', 'true');
+        card.classList.remove('glass-surface', 'border', 'border-black/[0.08]', 'bg-white/50', 'hover:bg-white/75', 'shadow-sm', 'shadow-black/[0.02]');
+        card.classList.add('glass-panel');
+
+        const activeIndicator = card.querySelector('.tone-indicator');
+        activeIndicator.classList.remove('border-outline-variant');
+        activeIndicator.classList.add('border-[#EA580C]', 'bg-gradient-to-r', 'from-[#FB923C]', 'to-[#EA580C]');
+        activeIndicator.firstElementChild.classList.remove('bg-transparent');
+        activeIndicator.firstElementChild.classList.add('bg-[#1A0900]');
+      });
+    });
+  </script>
+</body></html>

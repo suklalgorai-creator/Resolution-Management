@@ -10,11 +10,16 @@ import '../../../../core/utils/app_error_mapper.dart';
 import '../../../../core/widgets/ambient_glass_scaffold.dart';
 import '../../../../core/widgets/glass_pill_button.dart';
 import '../../../../core/widgets/liquid_glass_card.dart';
+import '../../../habits/presentation/providers/habit_action_controller.dart';
+import '../../../habits/presentation/providers/habits_list_provider.dart';
+import '../../../habits/presentation/widgets/habit_form_sheet.dart';
+import '../../../habits/presentation/widgets/habits_subsection.dart';
 import '../../domain/entities/resolution.dart';
 import '../../domain/entities/resolution_pause_record.dart';
 import '../../domain/entities/resolution_progress.dart';
 import '../providers/resolution_providers.dart';
-import '../widgets/resolution_list_card.dart';
+import '../widgets/goals_segmented_bar.dart';
+import '../widgets/resolutions_list_subsection.dart';
 
 enum ResolutionListFilter {
   active('Active', {ResolutionStatus.active}),
@@ -101,20 +106,55 @@ final filteredResolutionsProvider =
       });
     });
 
-/// Primary Resolution Management list screen optimized for Android phones.
-class ResolutionListScreen extends ConsumerWidget {
+/// Watches total count of non-deleted resolutions for the segmented header.
+final allResolutionsCountProvider = StreamProvider<int>((ref) {
+  return ref
+      .watch(resolutionRepositoryProvider)
+      .watchByStatuses(const {
+        ResolutionStatus.draft,
+        ResolutionStatus.active,
+        ResolutionStatus.paused,
+        ResolutionStatus.completed,
+        ResolutionStatus.notAchieved,
+        ResolutionStatus.archived,
+      })
+      .map((items) => items.length);
+});
+
+/// Primary Goals (Resolutions + Habits) screen optimized for Android phones.
+class ResolutionListScreen extends ConsumerStatefulWidget {
   const ResolutionListScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ResolutionListScreen> createState() =>
+      _ResolutionListScreenState();
+}
+
+class _ResolutionListScreenState extends ConsumerState<ResolutionListScreen> {
+  GoalsSection _selectedSection = GoalsSection.resolutions;
+
+  @override
+  Widget build(BuildContext context) {
     final selectedFilter = ref.watch(resolutionListFilterProvider);
     final listAsync = ref.watch(filteredResolutionsProvider);
+    final resCount = ref.watch(allResolutionsCountProvider).value ?? 0;
+    final habitsCount = ref.watch(allHabitsCountProvider).value ?? 0;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final glass = context.glass;
 
     return AmbientGlassScaffold(
-      title: 'Resolutions',
+      title: 'Goals',
       actions: [
+        TextButton.icon(
+          style: TextButton.styleFrom(
+            minimumSize: const Size(
+              AppSizes.minTouchTarget,
+              AppSizes.minTouchTarget,
+            ),
+          ),
+          icon: const Icon(Icons.add_rounded, size: 18),
+          label: const Text('New Goal'),
+          onPressed: _openNewGoalChooser,
+        ),
         IconButton(
           tooltip: 'Design Showcase',
           constraints: const BoxConstraints(
@@ -139,77 +179,86 @@ class ResolutionListScreen extends ConsumerWidget {
         ),
       ],
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push(AppRoutes.createResolution),
+        onPressed: _selectedSection == GoalsSection.resolutions
+            ? () => context.push(AppRoutes.createResolution)
+            : _openCreateHabit,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New Resolution'),
+        label: Text(
+          _selectedSection == GoalsSection.resolutions
+              ? 'New Resolution'
+              : 'New Habit',
+        ),
       ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680),
           child: Column(
             children: [
-              _FilterChipBar(
-                selected: selectedFilter,
-                onSelected: (f) =>
-                    ref.read(resolutionListFilterProvider.notifier).select(f),
+              GoalsSegmentedBar(
+                selected: _selectedSection,
+                resolutionsCount: resCount,
+                habitsCount: habitsCount,
+                onChanged: (section) =>
+                    setState(() => _selectedSection = section),
               ),
               Expanded(
-                child: listAsync.when(
-                  data: (items) {
-                    if (items.isEmpty) {
-                      return _EmptyResolutionsState(
-                        filter: selectedFilter,
-                        onCreatePressed: () =>
-                            context.push(AppRoutes.createResolution),
-                      );
-                    }
-                    return ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.xs,
-                        AppSpacing.md,
-                        96,
-                      ),
-                      itemCount: items.length,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: AppSpacing.sm),
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return ResolutionListCard(
-                          resolution: item.resolution,
-                          timeProgress: item.timeProgress,
-                          targetProgress: item.targetProgress,
-                          isTopPriority: item.isTopPriority,
-                          onTap: () => context.push(
-                            AppRoutes.resolutionDetail(item.resolution.id),
+                child: _selectedSection == GoalsSection.resolutions
+                    ? Column(
+                        children: [
+                          _FilterChipBar(
+                            selected: selectedFilter,
+                            onSelected: (f) => ref
+                                .read(resolutionListFilterProvider.notifier)
+                                .select(f),
                           ),
-                        );
-                      },
-                    );
-                  },
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (error, _) => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      child: Text(
-                        AppErrorMapper.toUserMessage(
-                          error,
-                          fallback: 'Unable to load resolutions.',
-                        ),
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: glass.textSecondary,
-                        ),
+                          Expanded(
+                            child: ResolutionsListView(
+                              listAsync: listAsync,
+                              emptyState: _EmptyResolutionsState(
+                                filter: selectedFilter,
+                                onCreatePressed: () =>
+                                    context.push(AppRoutes.createResolution),
+                              ),
+                              onRetry: () =>
+                                  ref.invalidate(filteredResolutionsProvider),
+                            ),
+                          ),
+                        ],
+                      )
+                    : HabitsSubsection(
+                        onCreateHabitRequested: _openCreateHabit,
                       ),
-                    ),
-                  ),
-                ),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _openNewGoalChooser() async {
+    final choice = await showNewGoalChooserSheet(context);
+    if (!mounted || choice == null) return;
+    if (choice == GoalsSection.resolutions) {
+      await context.push(AppRoutes.createResolution);
+    } else {
+      setState(() => _selectedSection = GoalsSection.habits);
+      await _openCreateHabit();
+    }
+  }
+
+  Future<void> _openCreateHabit() async {
+    final input = await showHabitFormSheet(context);
+    if (input == null || !mounted) return;
+    try {
+      await ref.read(habitActionControllerProvider).saveHabit(input: input);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppErrorMapper.toUserMessage(e))),
+        );
+      }
+    }
   }
 }
 

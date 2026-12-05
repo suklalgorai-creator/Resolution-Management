@@ -1,0 +1,529 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today Dashboard — Resolution Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F97316',
+        'on-primary': '#1A0900',
+        'primary-hover': '#FB923C',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#006A61',
+        'on-tertiary': '#FFFFFF',
+        'accent': '#0D9488',
+        'orange': '#F97316',
+        'teal': '#0D9488',
+        'green': '#059669',
+        'violet': '#7C3AED',
+        'amber': '#D97706',
+        'indigo': '#4F46E5',
+        'neutral': '#0F1413',
+        'surface': '#171D1C',
+        'on-surface': '#DEE4E1',
+        'on-surface-variant': '#BCC9C6',
+        'surface-dim': '#0F1413',
+        'surface-container': '#1B2120',
+        'background': '#0F1413',
+        'text-primary': '#DEE4E1',
+        'text-secondary': '#BCC9C6',
+        'text-muted': '#879391',
+        'border': '#3D4947',
+        'outline': '#879391',
+        'border-subtle': '#262B2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#059669',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'standard': '250ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'ease-out',
+        'standard': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-css-vh="882e02f9bb712c04===
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+    .glass-panel::before {
+      content: &#34;&#34;;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.45), rgba(167, 139, 250, 0.30), rgba(96, 165, 250, 0.30));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-subtle {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      position: relative;
+    }
+    .glass-subtle::before {
+      content: &#34;&#34;;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(167, 139, 250, 0.16), rgba(96, 165, 250, 0.14));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  ">
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      min-height: max(884px, 884px);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.45), rgba(167, 139, 250, 0.30), rgba(96, 165, 250, 0.30));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-subtle {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      position: relative;
+    }
+    .glass-subtle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(167, 139, 250, 0.16), rgba(96, 165, 250, 0.14));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F10] text-on-surface font-body text-body-md min-h-[884px] flex flex-col antialiased selection:bg-primary/30 selection:text-white" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Subtle Ambient Glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-primary/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-20 w-64 h-64 rounded-full bg-[#7C3AED]/15 blur-3xl"></div>
+    <div class="absolute bottom-20 left-1/4 w-64 h-64 rounded-full bg-[#3B82F6]/12 blur-3xl"></div>
+  </div>
+
+  <!-- Top App Bar with Date Navigation & Dynamic Timezone -->
+  <header class="fixed top-0 left-0 w-full z-50 h-16 px-md bg-[#0B0F10]/75 backdrop-blur-xl border-b border-white/[0.08] flex items-center justify-between">
+    <div class="flex items-center gap-xs">
+      <button aria-label="Previous day" class="w-10 h-10 rounded-full hover:bg-white/[0.08] flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+        <span class="material-symbols-outlined text-lg">chevron_left</span>
+      </button>
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1.5">
+          <span class="font-label text-label-sm text-primary-hover" data-design-text-token="label-sm" id="today-date-label">Today</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="tz-badge">· Local</span>
+        </div>
+        <h1 class="font-headline text-title-lg text-on-surface tracking-tight leading-none" data-design-text-token="title-lg">Today</h1>
+      </div>
+      <button aria-label="Next day (disabled for future)" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant/40 cursor-not-allowed" disabled type="button">
+        <span class="material-symbols-outlined text-lg">chevron_right</span>
+      </button>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button aria-label="Activity history" class="w-11 h-11 rounded-full bg-white/[0.06] border border-white/[0.10] text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" type="button">
+        <span class="material-symbols-outlined text-lg">calendar_month</span>
+      </button>
+      <button aria-label="Quick add" class="w-11 h-11 rounded-full bg-gradient-to-r from-[#FB923C] to-[#F97316] text-on-primary flex items-center justify-center shadow-md shadow-primary/25 hover:brightness-105 active:scale-95 transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+        <span class="material-symbols-outlined text-lg">add</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 w-full max-w-md mx-auto px-md pt-20 pb-28 flex flex-col gap-lg">
+    <!-- Hero Momentum Glass Card (Preserved) -->
+    <section class="glass-panel rounded-xl p-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs flex-1">
+          <span class="font-label text-label-sm text-[#C4B5FD]" data-design-text-token="label-sm">Daily Momentum</span>
+          <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm" id="hero-count">2 of 4 scheduled</h2>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Consistency over perfection. Keep going.</p>
+        </div>
+        <!-- Circular Progress Ring -->
+        <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+          <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+            <defs>
+              <linearGradient id="ringGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FB923C"></stop>
+                <stop offset="55%" stop-color="#F472B6"></stop>
+                <stop offset="100%" stop-color="#A78BFA"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="7"></circle>
+            <circle id="progress-ring" cx="40" cy="40" r="32" fill="none" stroke="url(#ringGradDark)" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="100.53" style="transition: stroke-dashoffset 300ms ease-out;"></circle>
+          </svg>
+          <span class="absolute font-headline text-body-md font-bold text-on-surface tabular-nums" id="progress-pct">50%</span>
+        </div>
+      </div>
+
+      <!-- 7-Day Rhythm Strip -->
+      <div class="pt-3 border-t border-white/[0.10] flex items-center justify-between gap-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">7-day rhythm</span>
+        <div class="flex items-center gap-2">
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-[#34D399]/20 border border-[#34D399]/50 flex items-center justify-center text-[#34D399]">
+              <span class="material-symbols-outlined text-xs">check</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant">M</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-[#34D399]/20 border border-[#34D399]/50 flex items-center justify-center text-[#34D399]">
+              <span class="material-symbols-outlined text-xs">check</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant">T</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#FB923C] to-[#F97316] flex items-center justify-center text-on-primary shadow-sm shadow-primary/30">
+              <span class="w-2 h-2 rounded-full bg-on-primary"></span>
+            </span>
+            <span class="font-label text-label-sm text-primary-hover">W</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-white/[0.06] border border-white/[0.12]"></span>
+            <span class="font-label text-label-sm text-on-surface-variant">T</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-white/[0.06] border border-white/[0.12]"></span>
+            <span class="font-label text-label-sm text-on-surface-variant">F</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-white/[0.06] border border-white/[0.12]"></span>
+            <span class="font-label text-label-sm text-on-surface-variant">S</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-6 h-6 rounded-full bg-white/[0.06] border border-white/[0.12]"></span>
+            <span class="font-label text-label-sm text-on-surface-variant">S</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scheduled Daily Habits -->
+    <section class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Daily Habits</h2>
+          <span class="font-label text-label-sm text-[#60A5FA] bg-[#3B82F6]/15 border border-[#60A5FA]/30 px-2 py-0.5 rounded-full" data-design-text-token="label-sm">Priority</span>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tap to complete</span>
+      </div>
+
+      <div class="flex flex-col gap-sm" id="habits-list">
+        <!-- Habit 1: Pending (Primary Linked Habit) -->
+        <button class="habit-card glass-panel w-full min-h-[68px] text-left rounded-xl p-md flex items-center justify-between gap-md active:scale-[0.99] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-completed="false" type="button">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-lg bg-primary/15 border border-primary/35 flex items-center justify-center shrink-0 text-primary-hover">
+              <span class="material-symbols-outlined">menu_book</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="habit-title font-body text-body-md font-semibold text-on-surface truncate" data-design-text-token="body-md">20 minutes of reading</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Habit · Evening · Linked to Read 12 books</span>
+            </div>
+          </div>
+          <div class="habit-check w-8 h-8 rounded-full border-2 border-primary-hover/70 flex items-center justify-center shrink-0 transition-colors duration-150">
+            <span class="material-symbols-outlined text-sm text-on-primary opacity-0">check</span>
+          </div>
+        </button>
+
+        <!-- Habit 2: Partial Progress (Blue) -->
+        <button class="habit-card glass-subtle w-full min-h-[68px] text-left rounded-xl p-md flex items-center justify-between gap-md active:scale-[0.99] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-completed="false" type="button">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-lg bg-[#3B82F6]/15 border border-[#60A5FA]/30 flex items-center justify-center shrink-0 text-[#60A5FA]">
+              <span class="material-symbols-outlined">water_drop</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="habit-title font-body text-body-md font-semibold text-on-surface truncate" data-design-text-token="body-md">Hydration check-in</span>
+              <span class="font-body text-body-sm text-[#60A5FA] truncate" data-design-text-token="body-sm">In progress · 5 of 8 glasses</span>
+            </div>
+          </div>
+          <div class="habit-check w-8 h-8 rounded-full border-2 border-[#60A5FA]/70 flex items-center justify-center shrink-0 transition-colors duration-150">
+            <span class="material-symbols-outlined text-sm text-on-primary opacity-0">check</span>
+          </div>
+        </button>
+
+        <!-- Habit 3: Completed (Emerald Green) -->
+        <button class="habit-card glass-subtle w-full min-h-[68px] text-left rounded-xl p-md flex items-center justify-between gap-md active:scale-[0.99] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-completed="true" type="button">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-lg bg-[#34D399]/15 border border-[#34D399]/30 flex items-center justify-center shrink-0 text-[#34D399]">
+              <span class="material-symbols-outlined">self_improvement</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="habit-title font-body text-body-md font-semibold text-on-surface-variant line-through truncate" data-design-text-token="body-md">10 min mindful breathing</span>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Habit · Morning · Completed</span>
+            </div>
+          </div>
+          <div class="habit-check w-8 h-8 rounded-full bg-[#34D399] border-2 border-[#34D399] flex items-center justify-center shrink-0 transition-colors duration-150">
+            <span class="material-symbols-outlined text-sm text-[#052E16]">check</span>
+          </div>
+        </button>
+
+        <!-- Habit 4: Completed (Purple) -->
+        <button class="habit-card glass-subtle w-full min-h-[68px] text-left rounded-xl p-md flex items-center justify-between gap-md active:scale-[0.99] transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-completed="true" type="button">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-lg bg-[#A78BFA]/15 border border-[#C4B5FD]/30 flex items-center justify-center shrink-0 text-[#C4B5FD]">
+              <span class="material-symbols-outlined">bolt</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="habit-title font-body text-body-md font-semibold text-on-surface-variant line-through truncate" data-design-text-token="body-md">Deep work sprint (45m)</span>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Habit · Afternoon · Completed</span>
+            </div>
+          </div>
+          <div class="habit-check w-8 h-8 rounded-full bg-[#34D399] border-2 border-[#34D399] flex items-center justify-center shrink-0 transition-colors duration-150">
+            <span class="material-symbols-outlined text-sm text-[#052E16]">check</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Flexible Weekly Target (Explicitly Separated from Daily Tasks) -->
+    <section class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Flexible This Week</h2>
+        <span class="font-label text-label-sm text-[#F472B6] bg-[#EC4899]/15 border border-[#F472B6]/30 px-2.5 py-0.5 rounded-full" data-design-text-token="label-sm">Any 3 days</span>
+      </div>
+      <div class="glass-subtle rounded-xl p-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-lg bg-[#EC4899]/15 border border-[#F472B6]/30 flex items-center justify-center text-[#F472B6] shrink-0">
+            <span class="material-symbols-outlined">directions_run</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h3 class="font-headline text-body-md font-semibold text-on-surface truncate" data-design-text-token="body-md">Outdoor run (30m)</h3>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm" id="weekly-run-text">Weekly target · 1 of 3 logged this week</span>
+          </div>
+        </div>
+        <button class="px-3.5 py-2 min-h-[44px] rounded-full bg-white/[0.08] border border-[#F472B6]/40 text-[#F472B6] font-label text-label-sm hover:bg-[#EC4899]/20 active:scale-95 transition-all shrink-0" id="log-weekly-btn" type="button">
+          Log 1x
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Resolution Spotlight (Distinct from Daily Habits) -->
+    <section class="flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Resolution Target</h2>
+        <button class="font-label text-label-sm text-[#C4B5FD] hover:text-on-surface transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md px-2 py-1" type="button">View in Goals</button>
+      </div>
+      <div class="glass-panel rounded-xl p-md flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-primary/25 to-[#A78BFA]/20 border border-primary/35 flex items-center justify-center text-primary-hover shrink-0">
+              <span class="material-symbols-outlined">flag</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-[#C4B5FD]" data-design-text-token="label-sm">Count Resolution · Milestone 3 next</span>
+              <h3 class="font-headline text-body-md font-semibold text-on-surface" data-design-text-token="body-md">Read 12 books this year</h3>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm" id="res-progress-text">7 of 12 books · 58%</span>
+            </div>
+          </div>
+          <button class="px-3.5 py-2 min-h-[44px] rounded-full bg-gradient-to-r from-[#FB923C] to-[#F97316] text-on-primary font-label text-label-sm shadow-sm shadow-primary/25 hover:brightness-105 active:scale-95 transition-transform duration-150 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="log-book-btn" type="button">
+            +1 Book
+          </button>
+        </div>
+        <div class="w-full h-2 bg-white/[0.08] rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-[#FB923C] via-[#F472B6] to-[#A78BFA] rounded-full transition-all duration-300" id="res-progress-bar" style="width: 58.3%;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5-Tab Bottom Glass Navigation Bar -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 w-full z-50 px-sm pb-4 pt-2 bg-gradient-to-t from-[#0B0F10] via-[#0B0F10]/90 to-transparent">
+    <div class="glass-panel max-w-md mx-auto rounded-2xl px-xs py-1.5 grid grid-cols-5 items-center">
+      <button class="flex flex-col items-center justify-center gap-0.5 py-1.5 min-h-[44px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+        <span class="material-symbols-outlined text-xl">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-0.5 py-1.5 min-h-[44px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+        <span class="material-symbols-outlined text-xl">flag</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Goals</span>
+      </button>
+      <button aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 min-h-[44px] rounded-xl text-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-0.5 py-1.5 min-h-[44px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+        <span class="material-symbols-outlined text-xl">insights</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+      </button>
+      <button class="flex flex-col items-center justify-center gap-0.5 py-1.5 min-h-[44px] rounded-xl text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+        <span class="material-symbols-outlined text-xl">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const now = new Date();
+      document.getElementById('today-date-label').textContent = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      if (tz) document.getElementById('tz-badge').textContent = '· ' + tz.split('/').pop().replace(/_/g, ' ');
+    } catch (e) {}
+
+    const circumference = 201.06;
+    const habitCards = document.querySelectorAll('.habit-card');
+    const heroCount = document.getElementById('hero-count');
+    const progressRing = document.getElementById('progress-ring');
+    const progressPct = document.getElementById('progress-pct');
+
+    function updateProgress() {
+      const total = habitCards.length;
+      let done = 0;
+      habitCards.forEach(c => { if (c.getAttribute('data-completed') === 'true') done++; });
+      const pct = Math.round((done / total) * 100);
+      heroCount.textContent = `${done} of ${total} scheduled`;
+      progressPct.textContent = `${pct}%`;
+      progressRing.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
+    }
+
+    habitCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const isDone = card.getAttribute('data-completed') === 'true';
+        const nextDone = !isDone;
+        card.setAttribute('data-completed', String(nextDone));
+        const title = card.querySelector('.habit-title');
+        const checkCircle = card.querySelector('.habit-check');
+        const checkIcon = checkCircle.querySelector('.material-symbols-outlined');
+        if (nextDone) {
+          title.classList.add('line-through', 'text-on-surface-variant');
+          title.classList.remove('text-on-surface');
+          checkCircle.className = 'habit-check w-8 h-8 rounded-full bg-[#34D399] border-2 border-[#34D399] flex items-center justify-center shrink-0 transition-colors duration-150';
+          checkIcon.classList.remove('opacity-0');
+          checkIcon.classList.add('text-[#052E16]');
+        } else {
+          title.classList.remove('line-through', 'text-on-surface-variant');
+          title.classList.add('text-on-surface');
+          checkCircle.className = 'habit-check w-8 h-8 rounded-full border-2 border-primary-hover/70 flex items-center justify-center shrink-0 transition-colors duration-150';
+          checkIcon.classList.add('opacity-0');
+        }
+        updateProgress();
+      });
+    });
+
+    let weeklyRuns = 1;
+    document.getElementById('log-weekly-btn').addEventListener('click', () => {
+      if (weeklyRuns < 3) weeklyRuns++;
+      document.getElementById('weekly-run-text').textContent = `Weekly target · ${weeklyRuns} of 3 logged this week`;
+    });
+
+    let books = 7;
+    document.getElementById('log-book-btn').addEventListener('click', () => {
+      if (books < 12) books++;
+      const pct = Math.round((books / 12) * 100);
+      document.getElementById('res-progress-text').textContent = `${books} of 12 books · ${pct}%`;
+      document.getElementById('res-progress-bar').style.width = `${pct}%`;
+    });
+  </script>
+
+
+</body></html>

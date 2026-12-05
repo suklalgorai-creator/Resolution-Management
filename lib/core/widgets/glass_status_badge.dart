@@ -4,7 +4,7 @@ import '../theme/design_tokens.dart';
 import '../theme/liquid_glass_theme.dart';
 
 /// Accessible status/priority pill pairing icon + text + tinted surface
-/// (never communicates status through color alone, per `01-prd` §10.2).
+/// (never communicates status through color alone).
 class GlassStatusBadge extends StatelessWidget {
   const GlassStatusBadge({
     super.key,
@@ -48,6 +48,7 @@ class GlassStatusBadge extends StatelessWidget {
               child: Text(
                 label,
                 style: textStyle,
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

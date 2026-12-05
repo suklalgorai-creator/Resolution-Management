@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Reminders &amp; Timezone - Resolution Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "on-tertiary-fixed-variant": "#005137",
+            "outline": "#8d909f",
+            "inverse-on-surface": "#2e3037",
+            "secondary-fixed-dim": "#ffafd3",
+            "inverse-surface": "#e2e2eb",
+            "surface-container-highest": "#33343c",
+            "surface-variant": "#33343c",
+            "surface": "#111319",
+            "on-surface": "#e2e2eb",
+            "error-container": "#93000a",
+            "on-tertiary": "#003825",
+            "surface-tint": "#b3c5ff",
+            "on-surface-variant": "#c3c6d6",
+            "primary-fixed": "#dbe1ff",
+            "secondary": "#ffafd3",
+            "on-primary-container": "#002567",
+            "on-tertiary-fixed": "#002114",
+            "secondary-fixed": "#ffd8e7",
+            "outline-variant": "#434653",
+            "on-primary-fixed-variant": "#003fa4",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#00a574",
+            "background": "#111319",
+            "on-secondary": "#620040",
+            "surface-container-lowest": "#0c0e14",
+            "inverse-primary": "#1f57c9",
+            "on-tertiary-container": "#003120",
+            "tertiary": "#45dfa4",
+            "surface-container": "#1d1f26",
+            "on-background": "#e2e2eb",
+            "on-secondary-fixed-variant": "#85145a",
+            "on-primary-fixed": "#001849",
+            "on-secondary-container": "#ff93c8",
+            "on-secondary-fixed": "#3d0026",
+            "primary": "#b3c5ff",
+            "tertiary-fixed-dim": "#45dfa4",
+            "primary-container": "#5e8bff",
+            "tertiary-fixed": "#68fcbf",
+            "error": "#ffb4ab",
+            "on-primary": "#002b75",
+            "surface-container-high": "#282a31",
+            "surface-bright": "#373940",
+            "surface-dim": "#111319",
+            "secondary-container": "#85145a",
+            "surface-container-low": "#191b22",
+            "on-error": "#690005"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "metric-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-[884px] flex flex-col antialiased selection:bg-primary-container/30 selection:text-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Background Glow -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-12 right-0 w-72 h-72 bg-tertiary-container/5 rounded-full blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-xl">
+<button aria-label="Go back" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface tracking-tight">Resolution Assistant</h1>
+<button class="px-3 py-1.5 rounded-full text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+      Skip
+    </button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 flex flex-col max-w-md w-full mx-auto px-margin pt-20 pb-8">
+<!-- Step Indicator (6 of 7) -->
+<div class="mb-space-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-primary">Step 6 of 7</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Preferences</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: 85.7%;"></div>
+</div>
+</div>
+<!-- Screen Headline -->
+<div class="mb-space-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">Reminders &amp; Timezone</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Align your daily check-ins with your natural rhythm.</p>
+</div>
+<!-- Cards Stack -->
+<div class="flex flex-col gap-space-md flex-1">
+<!-- Frosted Glass Card 1: Timezone -->
+<section class="bg-surface-container/65 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 border border-primary-container/25 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Timezone</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="timezone-display">Auto-detected: America/New_York (EST)</p>
+</div>
+</div>
+<button class="font-label-lg text-label-lg text-primary hover:text-primary-fixed-dim px-2.5 py-1.5 rounded-lg hover:bg-primary-container/10 active:scale-95 transition-all duration-200 shrink-0" id="change-tz-btn" type="button">
+            Change
+          </button>
+</div>
+<!-- Hidden Timezone Selector Drawer -->
+<div class="hidden mt-space-md pt-space-md border-t border-outline-variant/20" id="timezone-selector">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-space-xs" for="tz-select">Select your timezone</label>
+<select class="w-full bg-surface-container-lowest/80 border border-outline-variant/40 rounded-xl px-3 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/25 transition-all" id="tz-select">
+<option selected value="Auto-detected: America/New_York (EST)">America/New_York (EST)</option>
+<option value="America/Chicago (CST)">America/Chicago (CST)</option>
+<option value="America/Denver (MST)">America/Denver (MST)</option>
+<option value="America/Los_Angeles (PST)">America/Los_Angeles (PST)</option>
+<option value="Europe/London (GMT)">Europe/London (GMT)</option>
+<option value="Asia/Tokyo (JST)">Asia/Tokyo (JST)</option>
+</select>
+</div>
+</section>
+<!-- Frosted Glass Card 2: Gentle Reminders -->
+<section class="bg-surface-container/65 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md flex flex-col gap-space-md">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Gentle Reminders</h3>
+</div>
+<!-- Toggle 1: Daily Check-in Reminder (ON) -->
+<div class="flex items-center justify-between gap-space-sm py-1">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Daily Check-in Reminder</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-md text-label-md text-primary bg-primary-container/15 border border-primary-container/25 px-2 py-0.5 rounded-full">8:30 AM</span>
+</div>
+</div>
+<button aria-checked="true" aria-label="Toggle Daily Check-in Reminder" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container/40" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-5 transform rounded-full bg-on-primary-container shadow-sm transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<!-- Toggle 2: Evening Wrap-up (OFF) -->
+<div class="flex items-center justify-between gap-space-sm py-1">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Evening Wrap-up</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Reflect on your day&#39;s progress</span>
+</div>
+<button aria-checked="false" aria-label="Toggle Evening Wrap-up" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container-highest transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-container/40" role="switch" type="button">
+<span class="toggle-knob pointer-events-none inline-block h-6 w-6 translate-x-0 transform rounded-full bg-on-surface-variant shadow-sm transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<!-- Calm Note -->
+<div class="flex items-center gap-2.5 bg-surface-container-low/70 border border-outline-variant/20 rounded-lg px-3 py-2.5 mt-1">
+<span class="material-symbols-outlined text-tertiary text-lg shrink-0" data-icon="spa">spa</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No guilt-inducing alerts. Only supportive nudges.</p>
+</div>
+</section>
+</div>
+<!-- Primary Continue Button -->
+<div class="mt-space-xl pt-space-md">
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg py-3.5 px-6 rounded-xl shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</main>
+<script>
+    // Toggle switch interaction
+    document.querySelectorAll('.toggle-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        btn.setAttribute('aria-checked', String(nextState));
+        const knob = btn.querySelector('.toggle-knob');
+
+        if (nextState) {
+          btn.classList.remove('bg-surface-container-highest');
+          btn.classList.add('bg-primary-container');
+          knob.classList.remove('translate-x-0', 'bg-on-surface-variant');
+          knob.classList.add('translate-x-5', 'bg-on-primary-container');
+        } else {
+          btn.classList.remove('bg-primary-container');
+          btn.classList.add('bg-surface-container-highest');
+          knob.classList.remove('translate-x-5', 'bg-on-primary-container');
+          knob.classList.add('translate-x-0', 'bg-on-surface-variant');
+        }
+      });
+    });
+
+    // Timezone selector toggle
+    const changeTzBtn = document.getElementById('change-tz-btn');
+    const tzSelector = document.getElementById('timezone-selector');
+    const tzSelect = document.getElementById('tz-select');
+    const tzDisplay = document.getElementById('timezone-display');
+
+    changeTzBtn.addEventListener('click', () => {
+      tzSelector.classList.toggle('hidden');
+    });
+
+    tzSelect.addEventListener('change', (e) => {
+      tzDisplay.textContent = e.target.value;
+      tzSelector.classList.add('hidden');
+    });
+  </script>
+</body></html>

@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import '../theme/design_tokens.dart';
 import '../theme/liquid_glass_theme.dart';
 
-enum GlassAccent { neutral, blue, pink, orange }
+enum GlassAccent { neutral, blue, violet, pink, orange }
 
-/// Scrolling-safe frosted card with 1px gradient border and high-contrast
-/// surface fill (`02-prd-analysis-and-opinion.md` §5.1). Uses layered gradient
-/// translucency rather than per-card `BackdropFilter` to keep Android lists smooth.
+/// Scrolling-safe frosted card with 1px gradient/hairline border and
+/// high-contrast translucent surface fill. Avoids per-card `BackdropFilter`
+/// so Android scrolling stays smooth.
 class LiquidGlassCard extends StatelessWidget {
   const LiquidGlassCard({
     super.key,
@@ -96,6 +96,10 @@ class LiquidGlassCard extends StatelessWidget {
       GlassAccent.blue => [
         glass.accentBlue.withValues(alpha: 0.65),
         glass.accentBlue.withValues(alpha: 0.20),
+      ],
+      GlassAccent.violet => [
+        glass.accentViolet.withValues(alpha: 0.65),
+        glass.accentViolet.withValues(alpha: 0.20),
       ],
       GlassAccent.pink => [
         glass.accentPink.withValues(alpha: 0.65),

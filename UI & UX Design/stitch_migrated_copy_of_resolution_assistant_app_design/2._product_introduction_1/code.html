@@ -1,0 +1,235 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resolution Assistant — Welcome</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-container": "#3e90ff",
+          "secondary-container": "#d00242",
+          "surface-variant": "#353437",
+          "outline": "#8b91a0",
+          "surface-container": "#1f1f21",
+          "secondary-fixed": "#ffdadb",
+          "primary": "#aac7ff",
+          "system-pink": "#FF375F",
+          "surface-container-lowest": "#0e0e10",
+          "error-container": "#93000a",
+          "surface-tint": "#aac7ff",
+          "surface-container-high": "#2a2a2c",
+          "on-secondary": "#67001c",
+          "tertiary-container": "#00a73e",
+          "surface-container-low": "#1b1b1d",
+          "secondary": "#ffb2b7",
+          "on-background": "#e4e2e4",
+          "on-tertiary": "#003910",
+          "on-error-container": "#ffdad6",
+          "on-secondary-fixed": "#40000e",
+          "surface-dim": "#131315",
+          "on-primary-container": "#002957",
+          "on-secondary-container": "#ffe1e2",
+          "primary-fixed-dim": "#aac7ff",
+          "system-orange": "#FF9F0A",
+          "primary-fixed": "#d6e3ff",
+          "inverse-surface": "#e4e2e4",
+          "on-secondary-fixed-variant": "#91002b",
+          "on-tertiary-fixed": "#002106",
+          "on-tertiary-container": "#00320d",
+          "tertiary-fixed-dim": "#47e266",
+          "tertiary-fixed": "#6cff82",
+          "error": "#ffb4ab",
+          "on-surface-variant": "#c0c6d6",
+          "system-red": "#FF453A",
+          "on-tertiary-fixed-variant": "#00531a",
+          "on-surface": "#e4e2e4",
+          "outline-variant": "#414754",
+          "on-primary": "#003064",
+          "surface-container-highest": "#353437",
+          "background": "#131315",
+          "inverse-on-surface": "#303032",
+          "on-error": "#690005",
+          "system-blue": "#0A84FF",
+          "tertiary": "#47e266",
+          "inverse-primary": "#005db8",
+          "surface": "#131315",
+          "on-primary-fixed": "#001b3e",
+          "secondary-fixed-dim": "#ffb2b7",
+          "on-primary-fixed-variant": "#00468d",
+          "surface-bright": "#39393b",
+          "system-green": "#30D158"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "2rem",
+          "space-md": "1rem",
+          "gutter": "0.75rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "margin": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "body-lg": ["Inter"],
+          "metric-lg": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "headline-md": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-lg": ["Inter"],
+          "label-sm": ["Inter"],
+          "display-lg": ["Inter"],
+          "label-md": ["Inter"],
+          "display-lg-mobile": ["Inter"],
+          "body-sm": ["Inter"]
+        },
+        "fontSize": {
+          "body-lg": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+          "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+          "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+          "body-md": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "25px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+          "headline-sm": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "headline-lg": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "label-sm": ["11px", { "lineHeight": "13px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+          "display-lg": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+          "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+          "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32), 0 0 24px -8px rgba(249, 115, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.48), rgba(167, 139, 250, 0.34), rgba(45, 212, 191, 0.38));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .ambient-glow {
+      background:
+        radial-gradient(circle at 20% 5%, rgba(249, 115, 22, 0.22) 0%, rgba(11, 15, 16, 0) 50%),
+        radial-gradient(circle at 85% 45%, rgba(167, 139, 250, 0.18) 0%, rgba(11, 15, 16, 0) 55%),
+        radial-gradient(circle at 45% 95%, rgba(45, 212, 191, 0.16) 0%, rgba(11, 15, 16, 0) 55%);
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F10] text-on-background min-h-[884px] flex flex-col antialiased selection:bg-[#F97316] selection:text-[#1A0900]" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Background Glow -->
+<div class="fixed inset-0 pointer-events-none ambient-glow z-0"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-white/[0.04] backdrop-blur-2xl border-b border-white/[0.12]">
+<button aria-label="Back" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-[#FB923C] hover:bg-white/[0.08] active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface tracking-tight font-semibold">Resolution Assistant</h1>
+<button class="px-3 py-1.5 -mr-2 rounded-full text-[#A78BFA] font-label-lg text-label-lg hover:bg-[#A78BFA]/15 active:scale-95 transition-all duration-200" type="button">
+      Skip
+    </button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 flex flex-col justify-between w-full max-w-md mx-auto pt-20 pb-8 px-margin">
+<div>
+<!-- Step Indicator -->
+<div class="flex items-center justify-between mb-space-lg">
+<span class="font-label-md text-label-md text-[#FB923C]">1 of 7</span>
+<div class="flex-1 ml-3 h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#A78BFA] rounded-full transition-all duration-300" style="width: 14.28%;"></div>
+</div>
+</div>
+<!-- Hero Intro -->
+<section class="mb-space-xl">
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-space-sm">
+          Calm, focused accountability.
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Designed to help you build lasting momentum without the noise or guilt.
+        </p>
+</section>
+<!-- Three Stacked Transparent Glassmorphism Feature Cards -->
+<section class="flex flex-col gap-space-sm">
+<!-- Card 1: Long-term Resolutions (Vibrant Orange) -->
+<div class="glass-card rounded-xl p-space-md flex items-start gap-4 transition-all duration-200">
+<div class="w-11 h-11 rounded-xl bg-[#F97316]/18 border border-[#FB923C]/35 flex items-center justify-center shrink-0 text-[#FB923C]">
+<span class="material-symbols-outlined" data-icon="flag">flag</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Long-term Resolutions</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Break big goals into calm, achievable milestones.
+            </p>
+</div>
+</div>
+<!-- Card 2: Flexible Habits (Violet) -->
+<div class="glass-card rounded-xl p-space-md flex items-start gap-4 transition-all duration-200">
+<div class="w-11 h-11 rounded-xl bg-[#A78BFA]/18 border border-[#A78BFA]/35 flex items-center justify-center shrink-0 text-[#A78BFA]">
+<span class="material-symbols-outlined" data-icon="autorenew">autorenew</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Flexible Habits</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Build daily or weekly rhythms that fit real life.
+            </p>
+</div>
+</div>
+<!-- Card 3: Guilt-Free Recovery (Teal & Green) -->
+<div class="glass-card rounded-xl p-space-md flex items-start gap-4 transition-all duration-200">
+<div class="w-11 h-11 rounded-xl bg-[#2DD4BF]/18 border border-[#2DD4BF]/35 flex items-center justify-center shrink-0 text-[#2DD4BF]">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Guilt-Free Recovery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Missed days are opportunities to restart, never failures.
+            </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Primary Continue Button -->
+<div class="pt-space-xl">
+<button class="w-full h-14 rounded-xl bg-gradient-to-r from-[#FB923C] via-[#F97316] to-[#EA580C] text-[#1A0900] font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-lg shadow-[#F97316]/30 hover:brightness-105 transition-all duration-200 active:scale-95" type="button">
+<span>Continue</span>
+</button>
+</div>
+</main>
+</body></html>

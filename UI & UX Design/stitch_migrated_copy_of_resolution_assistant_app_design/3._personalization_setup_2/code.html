@@ -1,0 +1,301 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Resolution Assistant - Personalize your space</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#b3c5ff",
+            "on-tertiary-fixed-variant": "#005137",
+            "outline": "#8d909f",
+            "inverse-on-surface": "#2e3037",
+            "secondary-fixed-dim": "#ffafd3",
+            "inverse-surface": "#e2e2eb",
+            "surface-container-highest": "#33343c",
+            "surface-variant": "#33343c",
+            "surface": "#111319",
+            "on-surface": "#e2e2eb",
+            "error-container": "#93000a",
+            "on-tertiary": "#003825",
+            "surface-tint": "#b3c5ff",
+            "on-surface-variant": "#c3c6d6",
+            "primary-fixed": "#dbe1ff",
+            "secondary": "#ffafd3",
+            "on-primary-container": "#002567",
+            "on-tertiary-fixed": "#002114",
+            "secondary-fixed": "#ffd8e7",
+            "outline-variant": "#434653",
+            "on-primary-fixed-variant": "#003fa4",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#00a574",
+            "background": "#111319",
+            "on-secondary": "#620040",
+            "surface-container-lowest": "#0c0e14",
+            "inverse-primary": "#1f57c9",
+            "on-tertiary-container": "#003120",
+            "tertiary": "#45dfa4",
+            "surface-container": "#1d1f26",
+            "on-background": "#e2e2eb",
+            "on-secondary-fixed-variant": "#85145a",
+            "on-primary-fixed": "#001849",
+            "on-secondary-container": "#ff93c8",
+            "on-secondary-fixed": "#3d0026",
+            "primary": "#b3c5ff",
+            "tertiary-fixed-dim": "#45dfa4",
+            "primary-container": "#5e8bff",
+            "tertiary-fixed": "#68fcbf",
+            "error": "#ffb4ab",
+            "on-primary": "#002b75",
+            "surface-container-high": "#282a31",
+            "surface-bright": "#373940",
+            "surface-dim": "#111319",
+            "secondary-container": "#85145a",
+            "surface-container-low": "#191b22",
+            "on-error": "#690005"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "0.75rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "metric-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-surface {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+<style data-stitch-css-vh="08cd4b111bbde276===
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  ">
+    body {
+      min-height: max(884px, 884px);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-[884px] flex flex-col antialiased selection:bg-primary-container/30 selection:text-primary" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Ambient Background Glow -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[380px] rounded-full bg-primary-container/10 blur-[100px]"></div>
+<div class="absolute bottom-12 -right-24 w-[280px] h-[280px] rounded-full bg-secondary-container/10 blur-[90px]"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-4 h-14 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-xl">
+<button aria-label="Go back" class="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-on-surface">Resolution Assistant</span>
+</div>
+<button class="px-3 py-1.5 -mr-1 rounded-full text-on-surface-variant dark:text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+      Skip
+    </button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 w-full max-w-md mx-auto px-4 pt-20 pb-32 flex flex-col gap-space-lg">
+<!-- Step Indicator -->
+<div class="flex items-center justify-between gap-3">
+<div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full w-[28.5%] rounded-full bg-primary-container transition-all duration-300"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0">2 of 7</span>
+</div>
+<!-- Header Section -->
+<section class="flex flex-col gap-space-xs">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+        Personalize your space
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        You can adjust these anytime in Profile.
+      </p>
+</section>
+<!-- Section 1: Focus Areas -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">What are you focusing on?</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multi-select</span>
+</div>
+<div class="flex flex-wrap gap-2.5" id="focus-chips">
+<!-- Active Pink Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-secondary/50 bg-secondary-container/30 text-secondary font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-all duration-200" data-selected="true" data-theme="pink" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Health &amp; Energy</span>
+</button>
+<!-- Active Blue Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-primary-container/60 bg-primary-container/20 text-primary font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-all duration-200" data-selected="true" data-theme="blue" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Deep Work</span>
+</button>
+<!-- Inactive Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-outline-variant/40 bg-surface-container/60 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high/70 hover:text-on-surface active:scale-95 transition-all duration-200" data-selected="false" data-theme="blue" type="button">
+<span>Learning</span>
+</button>
+<!-- Inactive Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-outline-variant/40 bg-surface-container/60 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high/70 hover:text-on-surface active:scale-95 transition-all duration-200" data-selected="false" data-theme="pink" type="button">
+<span>Mindfulness</span>
+</button>
+<!-- Inactive Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-outline-variant/40 bg-surface-container/60 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high/70 hover:text-on-surface active:scale-95 transition-all duration-200" data-selected="false" data-theme="pink" type="button">
+<span>Creativity</span>
+</button>
+<!-- Inactive Chip -->
+<button class="focus-chip glass-surface h-9 px-3.5 rounded-full border border-outline-variant/40 bg-surface-container/60 text-on-surface-variant font-label-lg text-label-lg flex items-center gap-1.5 hover:bg-surface-container-high/70 hover:text-on-surface active:scale-95 transition-all duration-200" data-selected="false" data-theme="blue" type="button">
+<span>Personal Finance</span>
+</button>
+</div>
+</section>
+<!-- Section 2: Assistant Tone -->
+<section class="flex flex-col gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Assistant Tone</h2>
+<div class="flex flex-col gap-3" id="tone-cards">
+<!-- Selected Card: Gentle & Encouraging -->
+<button class="tone-card glass-surface w-full text-left p-4 rounded-xl border border-primary-container bg-primary-container/10 flex items-start justify-between gap-3 active:scale-[0.99] transition-all duration-200" data-selected="true" data-tone="gentle" type="button">
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Gentle &amp; Encouraging</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Warm, supportive check-ins that celebrate small wins and ease you back on track.</span>
+</div>
+<div class="tone-indicator w-5 h-5 mt-0.5 rounded-full border-2 border-primary-container bg-primary-container flex items-center justify-center shrink-0">
+<div class="w-2 h-2 rounded-full bg-on-primary-fixed"></div>
+</div>
+</button>
+<!-- Unselected Card: Direct & Structured -->
+<button class="tone-card glass-surface w-full text-left p-4 rounded-xl border border-outline-variant/40 bg-surface-container/60 hover:bg-surface-container-high/60 flex items-start justify-between gap-3 active:scale-[0.99] transition-all duration-200" data-selected="false" data-tone="direct" type="button">
+<div class="flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Direct &amp; Structured</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Crisp, objective prompts focused on metrics, streaks, and daily execution.</span>
+</div>
+<div class="tone-indicator w-5 h-5 mt-0.5 rounded-full border-2 border-outline-variant flex items-center justify-center shrink-0">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Sticky Action -->
+<div class="fixed bottom-0 left-0 w-full z-40 px-4 pb-6 pt-4 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/90 to-transparent">
+<div class="max-w-md mx-auto">
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold shadow-lg hover:bg-primary-fixed-dim active:scale-[0.98] transition-all duration-200 flex items-center justify-center" type="button">
+        Continue
+      </button>
+</div>
+</div>
+<script>
+    // Multi-select chips interaction
+    document.querySelectorAll('.focus-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const isSelected = chip.getAttribute('data-selected') === 'true';
+        const theme = chip.getAttribute('data-theme');
+        const nextState = !isSelected;
+        chip.setAttribute('data-selected', String(nextState));
+
+        // Reset state classes
+        chip.classList.remove(
+          'border-secondary/50', 'bg-secondary-container/30', 'text-secondary',
+          'border-primary-container/60', 'bg-primary-container/20', 'text-primary',
+          'border-outline-variant/40', 'bg-surface-container/60', 'text-on-surface-variant',
+          'hover:bg-surface-container-high/70', 'hover:text-on-surface'
+        );
+
+        const existingDot = chip.querySelector('span.rounded-full');
+        if (existingDot) existingDot.remove();
+
+        if (nextState) {
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full ' + (theme === 'pink' ? 'bg-secondary' : 'bg-primary-container');
+          chip.prepend(dot);
+
+          if (theme === 'pink') {
+            chip.classList.add('border-secondary/50', 'bg-secondary-container/30', 'text-secondary');
+          } else {
+            chip.classList.add('border-primary-container/60', 'bg-primary-container/20', 'text-primary');
+          }
+        } else {
+          chip.classList.add(
+            'border-outline-variant/40', 'bg-surface-container/60', 'text-on-surface-variant',
+            'hover:bg-surface-container-high/70', 'hover:text-on-surface'
+          );
+        }
+      });
+    });
+
+    // Single-select tone cards interaction
+    const toneCards = document.querySelectorAll('.tone-card');
+    toneCards.forEach(card => {
+      card.addEventListener('click', () => {
+        toneCards.forEach(c => {
+          c.setAttribute('data-selected', 'false');
+          c.classList.remove('border-primary-container', 'bg-primary-container/10');
+          c.classList.add('border-outline-variant/40', 'bg-surface-container/60', 'hover:bg-surface-container-high/60');
+
+          const indicator = c.querySelector('.tone-indicator');
+          indicator.classList.remove('border-primary-container', 'bg-primary-container');
+          indicator.classList.add('border-outline-variant');
+          indicator.firstElementChild.classList.remove('bg-on-primary-fixed');
+          indicator.firstElementChild.classList.add('bg-transparent');
+        });
+
+        card.setAttribute('data-selected', 'true');
+        card.classList.remove('border-outline-variant/40', 'bg-surface-container/60', 'hover:bg-surface-container-high/60');
+        card.classList.add('border-primary-container', 'bg-primary-container/10');
+
+        const activeIndicator = card.querySelector('.tone-indicator');
+        activeIndicator.classList.remove('border-outline-variant');
+        activeIndicator.classList.add('border-primary-container', 'bg-primary-container');
+        activeIndicator.firstElementChild.classList.remove('bg-transparent');
+        activeIndicator.firstElementChild.classList.add('bg-on-primary-fixed');
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System States — Resolution Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F97316',
+        'on-primary': '#1A0900',
+        'primary-hover': '#FB923C',
+        'secondary': '#712AE2',
+        'on-secondary': '#FFFFFF',
+        'tertiary': '#006A61',
+        'on-tertiary': '#FFFFFF',
+        'accent': '#0D9488',
+        'orange': '#F97316',
+        'teal': '#0D9488',
+        'green': '#059669',
+        'violet': '#7C3AED',
+        'amber': '#D97706',
+        'indigo': '#4F46E5',
+        'neutral': '#0F1413',
+        'surface': '#171D1C',
+        'on-surface': '#DEE4E1',
+        'on-surface-variant': '#BCC9C6',
+        'surface-dim': '#0F1413',
+        'surface-container': '#1B2120',
+        'background': '#0F1413',
+        'text-primary': '#DEE4E1',
+        'text-secondary': '#BCC9C6',
+        'text-muted': '#879391',
+        'border': '#3D4947',
+        'outline': '#879391',
+        'border-subtle': '#262B2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#059669',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit': '8px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'standard': '250ms',
+      },
+      transitionTimingFunction: {
+        'fast': 'ease-out',
+        'standard': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-css-vh="bf12e6313790bda8===
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { min-height: max(884px, 100dvh); font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif; }
+    .glass-panel { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 28px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.14); position: relative; }
+    .glass-panel::before { content: &#34;&#34;; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(251,146,60,0.45), rgba(167,139,250,0.30), rgba(96,165,250,0.30)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .glass-subtle { background: linear-gradient(135deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 4px 16px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.09); position: relative; }
+    .glass-subtle::before { content: &#34;&#34;; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(167,139,250,0.16), rgba(96,165,250,0.14)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  ">
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { min-height: max(884px, 884px); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .glass-panel { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 28px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.14); position: relative; }
+    .glass-panel::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(251,146,60,0.45), rgba(167,139,250,0.30), rgba(96,165,250,0.30)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .glass-subtle { background: linear-gradient(135deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 4px 16px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.09); position: relative; }
+    .glass-subtle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(167,139,250,0.16), rgba(96,165,250,0.14)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  </style>
+</head>
+<body class="bg-[#0B0F10] text-on-surface font-body text-body-md min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="fixed top-0 left-0 w-full z-50 h-16 px-md bg-[#0B0F10]/75 backdrop-blur-xl border-b border-white/[0.08] flex items-center justify-between">
+    <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Today · System States</h1>
+    <span class="font-label text-label-sm text-[#C4B5FD]">Empty · Loading · Error · Offline</span>
+  </header>
+
+  <main class="relative z-10 flex-1 w-full max-w-md mx-auto px-md pt-20 pb-10 flex flex-col gap-md">
+    <!-- Offline Banner -->
+    <div class="glass-subtle rounded-xl px-md py-3 flex items-center justify-between gap-2 border border-[#FBBF24]/30">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#FBBF24]">cloud_off</span>
+        <span class="font-body text-body-sm text-on-surface">Offline mode · Changes saved locally</span>
+      </div>
+      <span class="font-label text-label-sm text-[#FBBF24]">Syncing</span>
+    </div>
+
+    <!-- Empty State -->
+    <section class="glass-panel rounded-xl p-md flex flex-col items-center text-center gap-sm">
+      <div class="w-12 h-12 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-hover">
+        <span class="material-symbols-outlined">spa</span>
+      </div>
+      <h2 class="font-headline text-body-md font-semibold text-on-surface">Nothing scheduled for today</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">Enjoy the breathing room, or add a small habit when ready.</p>
+      <button class="px-4 py-2 min-h-[44px] rounded-full bg-gradient-to-r from-[#FB923C] to-[#F97316] text-on-primary font-label text-label-sm" type="button">Add a Habit</button>
+    </section>
+
+    <!-- Loading Skeleton -->
+    <section class="glass-subtle rounded-xl p-md flex flex-col gap-sm">
+      <span class="font-label text-label-sm text-[#60A5FA]">Loading State</span>
+      <div class="h-4 w-2/3 rounded bg-white/[0.10] animate-pulse"></div>
+      <div class="h-3 w-1/2 rounded bg-white/[0.06] animate-pulse"></div>
+    </section>
+
+    <!-- Error State -->
+    <section class="glass-subtle rounded-xl p-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[#F87171]">error_outline</span>
+        <div class="flex flex-col">
+          <span class="font-body text-body-md font-semibold text-on-surface">Couldn&#39;t refresh schedule</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Your local progress is safe.</span>
+        </div>
+      </div>
+      <button class="px-3.5 py-2 min-h-[44px] rounded-full bg-white/[0.08] border border-white/[0.15] font-label text-label-sm text-on-surface" type="button">Retry</button>
+    </section>
+  </main>
+
+
+</body></html>

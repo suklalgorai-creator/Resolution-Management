@@ -13,6 +13,7 @@ class GlassProgressBar extends StatelessWidget {
     required this.fraction,
     required this.gradientColors,
     this.caption,
+    this.barHeight = AppSizes.progressBarHeight,
   });
 
   final String label;
@@ -20,6 +21,7 @@ class GlassProgressBar extends StatelessWidget {
   final double fraction;
   final List<Color> gradientColors;
   final String? caption;
+  final double barHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,9 @@ class GlassProgressBar extends StatelessWidget {
     final clamped = fraction.clamp(0.0, 1.0);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final percentSemantic = '${(clamped * 100).round()}%';
+    final effectiveColors = gradientColors.isEmpty
+        ? [glass.accentBlue, glass.accentViolet]
+        : gradientColors;
 
     return Semantics(
       label: '$label: $valueText',
@@ -47,7 +52,7 @@ class GlassProgressBar extends StatelessWidget {
                 Text(
                   valueText,
                   style: textTheme.labelLarge?.copyWith(
-                    color: gradientColors.first,
+                    color: effectiveColors.first,
                   ),
                 ),
               ],
@@ -57,7 +62,7 @@ class GlassProgressBar extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadii.pill),
             child: SizedBox(
-              height: AppSizes.progressBarHeight,
+              height: barHeight,
               width: double.infinity,
               child: Stack(
                 fit: StackFit.expand,
@@ -76,7 +81,7 @@ class GlassProgressBar extends StatelessWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(AppRadii.pill),
-                            gradient: LinearGradient(colors: gradientColors),
+                            gradient: LinearGradient(colors: effectiveColors),
                           ),
                         ),
                       );
@@ -90,7 +95,7 @@ class GlassProgressBar extends StatelessWidget {
             const SizedBox(height: AppSpacing.xxs),
             Text(
               caption!,
-              style: textTheme.bodyMedium?.copyWith(color: glass.textMuted),
+              style: textTheme.bodySmall?.copyWith(color: glass.textMuted),
             ),
           ],
         ],

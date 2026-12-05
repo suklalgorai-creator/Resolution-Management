@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:resolution_assistant/app/app.dart';
 import 'package:resolution_assistant/core/database/app_database.dart';
 import 'package:resolution_assistant/core/database/database_provider.dart';
+import 'package:resolution_assistant/core/preferences/app_preferences.dart';
 import 'package:resolution_assistant/core/utils/clock.dart';
 import 'package:resolution_assistant/core/utils/local_date.dart';
 import 'package:resolution_assistant/features/resolutions/domain/entities/resolution.dart';
@@ -43,6 +44,9 @@ void main() {
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
           appClockProvider.overrideWithValue(clock),
+          appPreferencesStoreProvider.overrideWithValue(
+            InMemoryAppPreferencesStore(initialOnboardingCompleted: true),
+          ),
         ],
       );
       addTearDown(() async {
@@ -86,6 +90,10 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
+
+      // App lands on /today; navigate to Goals tab for ResolutionListScreen.
+      await tester.tap(find.text('Goals'));
       await tester.pumpAndSettle();
 
       // Navigate from ResolutionListScreen -> ResolutionDetailScreen.

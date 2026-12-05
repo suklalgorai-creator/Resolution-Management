@@ -6,6 +6,7 @@ import 'package:resolution_assistant/app/app.dart';
 import 'package:resolution_assistant/app/sync/app_sync_controller.dart';
 import 'package:resolution_assistant/core/database/app_database.dart';
 import 'package:resolution_assistant/core/database/database_provider.dart';
+import 'package:resolution_assistant/core/preferences/app_preferences.dart';
 import 'package:resolution_assistant/core/utils/clock.dart';
 import 'package:resolution_assistant/core/utils/timezone_service.dart';
 import 'package:resolution_assistant/features/daily_accountability/data/datasources/daily_accountability_local_datasource.dart';
@@ -98,6 +99,9 @@ void main() {
     return ProviderContainer(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
+        appPreferencesStoreProvider.overrideWithValue(
+          InMemoryAppPreferencesStore(initialOnboardingCompleted: true),
+        ),
         appTimezoneServiceProvider.overrideWithValue(tzService),
         systemAppClockProvider.overrideWithValue(clock),
         taskGenerationCoordinatorProvider.overrideWithValue(coordinator),

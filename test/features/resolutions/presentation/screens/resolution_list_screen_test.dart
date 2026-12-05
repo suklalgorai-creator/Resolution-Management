@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:resolution_assistant/app/app.dart';
 import 'package:resolution_assistant/core/database/app_database.dart';
 import 'package:resolution_assistant/core/database/database_provider.dart';
+import 'package:resolution_assistant/core/preferences/app_preferences.dart';
 import 'package:resolution_assistant/core/theme/app_theme.dart';
 import 'package:resolution_assistant/core/utils/clock.dart';
 import 'package:resolution_assistant/core/utils/local_date.dart';
@@ -111,28 +112,37 @@ void main() {
     },
   );
 
-  testWidgets('ResolutionAssistantApp boots on ResolutionListScreen', (
-    WidgetTester tester,
-  ) async {
-    final db = AppDatabase.forTesting(NativeDatabase.memory());
-    addTearDown(db.close);
+  testWidgets(
+    'ResolutionAssistantApp boots on Today and navigates to ResolutionListScreen',
+    (WidgetTester tester) async {
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
 
-    final container = ProviderContainer(
-      overrides: [appDatabaseProvider.overrideWithValue(db)],
-    );
-    addTearDown(container.dispose);
+      final container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          appPreferencesStoreProvider.overrideWithValue(
+            InMemoryAppPreferencesStore(initialOnboardingCompleted: true),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
 
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const ResolutionAssistantApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const ResolutionAssistantApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Resolutions'), findsOneWidget);
+      await tester.tap(find.text('Goals'));
+      await tester.pumpAndSettle();
 
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(Duration.zero);
-  });
+      expect(find.text('Resolutions'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(Duration.zero);
+    },
+  );
 }
