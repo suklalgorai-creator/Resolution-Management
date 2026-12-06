@@ -1,8 +1,11 @@
+import '../entities/desired_notification.dart';
 import '../entities/notification_channel_spec.dart';
+import '../entities/notification_platform_operation_result.dart';
 import '../entities/notification_platform_status.dart';
 
 /// Mockable platform adapter isolating `flutter_local_notifications` and OS
-/// channel/permission APIs from domain and application layers (`Phase 6.1`).
+/// channel/permission/pending APIs from domain and application layers
+/// (`Phase 6.1–6.2`).
 abstract interface class NotificationPlatformAdapter {
   NotificationPlatformStatus get currentStatus;
 
@@ -25,7 +28,23 @@ abstract interface class NotificationPlatformAdapter {
   /// Refreshes and returns the latest platform status without side effects.
   Future<NotificationPlatformStatus> refreshStatus();
 
-  /// Future-ready interface for Phase 6.2+ `inexactAllowWhileIdle` scheduling.
+  /// Inspects currently pending OS/plugin requests and maps them into
+  /// validated domain descriptors without throwing or cancelling unknown items.
+  Future<PendingNotificationsReadResult> getPendingNotificationDescriptors();
+
+  /// Schedules one validated [DesiredNotification] using `inexactAllowWhileIdle`,
+  /// existing channels, private visibility, and generic copy.
+  Future<NotificationPlatformOpResult> scheduleDesiredNotification(
+    DesiredNotification notification,
+  );
+
+  /// Cancels one app-managed notification by stable positive integer ID.
+  Future<NotificationPlatformOpResult> cancelNotificationById(
+    int notificationId,
+  );
+
+  /// Low-level command interface retained from Phase 6.1 for inexact zoned
+  /// scheduling.
   Future<void> scheduleInexactZoned(NotificationScheduleCommand command);
 
   /// Cancels one pending or active notification by integer ID.

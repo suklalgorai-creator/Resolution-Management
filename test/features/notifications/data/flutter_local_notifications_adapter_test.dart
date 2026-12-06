@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:resolution_assistant/features/notifications/data/services/flutter_local_notifications_adapter.dart';
 import 'package:resolution_assistant/features/notifications/data/services/notification_permission_service.dart';
+import 'package:resolution_assistant/features/notifications/data/services/notification_plugin_client.dart';
 import 'package:resolution_assistant/features/notifications/domain/entities/notification_channel_spec.dart';
 import 'package:resolution_assistant/features/notifications/domain/entities/notification_platform_status.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -62,7 +63,8 @@ final class _FakePluginClient implements NotificationPluginClient {
   Future<void> cancelAll() async {}
 
   @override
-  Future<List<int>> pendingNotificationIds() async => const <int>[];
+  Future<List<PendingNotificationRequest>>
+  pendingNotificationRequests() async => const <PendingNotificationRequest>[];
 }
 
 void main() {

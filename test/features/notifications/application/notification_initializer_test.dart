@@ -10,8 +10,11 @@ import 'package:resolution_assistant/core/utils/clock.dart';
 import 'package:resolution_assistant/core/utils/timezone_service.dart';
 import 'package:resolution_assistant/features/notifications/application/notification_providers.dart';
 import 'package:resolution_assistant/features/notifications/data/services/notification_timezone_initializer.dart';
+import 'package:resolution_assistant/features/notifications/domain/entities/desired_notification.dart';
 import 'package:resolution_assistant/features/notifications/domain/entities/notification_channel_spec.dart';
+import 'package:resolution_assistant/features/notifications/domain/entities/notification_platform_operation_result.dart';
 import 'package:resolution_assistant/features/notifications/domain/entities/notification_platform_status.dart';
+import 'package:resolution_assistant/features/notifications/domain/entities/pending_notification_descriptor.dart';
 import 'package:resolution_assistant/features/notifications/domain/ports/notification_platform_adapter.dart';
 import 'package:resolution_assistant/features/resolutions/presentation/providers/resolution_providers.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
@@ -75,6 +78,26 @@ final class _FakeAdapter implements NotificationPlatformAdapter {
 
   @override
   Future<NotificationPlatformStatus> refreshStatus() async => _status;
+
+  @override
+  Future<PendingNotificationsReadResult>
+  getPendingNotificationDescriptors() async =>
+      PendingNotificationsReadResult.success(
+        const <PendingNotificationDescriptor>[],
+      );
+
+  @override
+  Future<NotificationPlatformOpResult> scheduleDesiredNotification(
+    DesiredNotification notification,
+  ) async {
+    scheduleCalls++;
+    return NotificationPlatformOpResult.success(notification.notificationId);
+  }
+
+  @override
+  Future<NotificationPlatformOpResult> cancelNotificationById(
+    int notificationId,
+  ) async => NotificationPlatformOpResult.success(notificationId);
 
   @override
   Future<void> scheduleInexactZoned(NotificationScheduleCommand command) async {
